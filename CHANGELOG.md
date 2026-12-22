@@ -2,6 +2,19 @@
 
 All notable changes to Showtime by jimme.xyz are listed here. Versions follow [semver](https://semver.org/).
 
+## 2.0.0 — 2026-12-22
+
+Showtime is now a cinematic film builder for agents.
+
+- **Cine**, its own film engine (WebGL2, no dependencies): 3D camera, real motion blur and depth of field, swarms that turn one thing into another, 3D type, eight transitions, light, bloom, and grading.
+- **Music:** 11 new tracks next to the five existing ones, each with its tempo, drops, ending, licence, and credit line in `library.json`.
+- **`score.py`** cuts a track so the drop and the real ending land where the film needs them, adds recorded and synthesised effects, and masters the mix to -14 LUFS.
+- **`review.py`** measures a render and makes a contact sheet and phone-size frames.
+- New references for directing and for the engine, a working template, and a complete example film.
+- New options `--track` and `--classic`. `--classic` keeps the HTML workflow of version 1.
+- Films are rendered at 60 frames per second.
+- The Happy Beats tracks are now documented as CC BY 4.0 and get a credit line in the share copy.
+
 ## 1.1.0 — 2026-09-23
 
 Showtime now makes demo videos from more than the current project.

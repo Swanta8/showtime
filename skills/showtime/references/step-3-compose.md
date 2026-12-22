@@ -1,211 +1,71 @@
-# Step 3: Hand off to Hyperframes
+# Step 3: Build the film
 
-## Create the composition brief
+The film is made with Cine, Showtime's own engine, and rendered by HyperFrames. Read [engine.md](engine.md) first.
 
-Write `<output-dir>/composition-brief.md` before creating or editing the Hyperframes composition.
+Use [classic.md](classic.md) instead only when the user passes `--classic`, or when the machine has no WebGL2 (the snapshot turns red with that message). Say so to the user.
 
-```markdown
-# Hyperframes Composition Brief: [App Name]
-
-## Objective
-Create a short launch-style showtime video for [App Name].
-
-## Output
-- Composition directory: `<output-dir>/composition/`
-- Rendered video: `<output-dir>/showtime.mp4`
-- Format: [landscape / vertical / square] — [width]x[height]
-- Duration: [15-25 seconds, or the requested --duration up to 60]
-
-## Source Material
-- Source type: [project / website / repo / idea / images]
-- Source location: [project root, URL + `<output-dir>/capture/`, clone in `<output-dir>/source/`, the idea text, or image paths]
-- Primary material used: [files read, capture screenshots and tokens, or images]
-- Product name: [name]
-- Tagline / strongest claim: [line]
-- Key UI or visual moment to recreate: [specific element]
-- Copy that must appear verbatim:
-  - [line 1]
-  - [line 2]
-
-## Creative Direction
-- Tone preset: [default / polished / yc-parody / chaotic / deadpan / cinematic / app-store]
-- Creative direction: [freeform phrase, inferred or user-provided]
-- Interpretation: [how tone affects pacing, writing, visual energy, and restraint]
-- Angle: [one paragraph from showtime-plan.md]
-- Hook: [first 2-3 seconds]
-- Outro / punchline: [final line]
-- Avoid:
-  - Generic SaaS language
-  - Abstract filler visuals
-  - Unrelated visual redesign
-
-## Visual Identity
-- Background: [exact value from the source]
-- Text: [exact value from the source]
-- Accent: [exact value from the source]
-- Display font: [font or fallback decision]
-- Body font: [font or fallback decision]
-- Visual references from the source: [short list; for a website or images, the screenshot files to reuse]
-
-## Storyboard
-Use the storyboard in `<output-dir>/showtime-plan.md` as the creative contract.
-
-Scene summary:
-1. [Scene name] — [duration]s — [what must be seen / read]
-2. [Scene name] — [duration]s — [what must be seen / read]
-3. [...]
-
-## Audio
-- Audio role: [warm bed / sparse professional accents / cinematic support / dense rhythmic layer / intentional silence]
-- Audio arc: [how sound changes across the video]
-- Music: [filename, or none only if disabled, missing, or intentionally silent]
-- Music treatment: [volume posture, fade-in/out intent, beat/swell notes; e.g. fade under final logo]
-- Music cue guidance: [cue source — bundled preset path, or "detect at composition via analyze_music_cues.py / hyperframes beats" — plus concise optional timing hints; or unavailable]
-- Audio-reactive treatment: [none / subtle / expressive; what visual qualities may respond to RMS/frequency energy]
-- Audio-coupled moments:
-  - [scene/moment] — [typing / beat reveal / counter / card sequence / simulated interaction / final logo]
-  - [scene/moment] — [intent]
-- SFX selection guidance: [how sound should match motion and interaction; examples only, not rigid rules]
-- SFX analysis guidance: [path to sfx-analysis.md/json if present; use lower high-frequency-risk sounds for repeated or polished moments]
-- Exact SFX choice: Hyperframes should choose filenames, timestamps, density, and volume based on the implemented animation.
-- Audio files: copy the chosen music and any Hyperframes-selected SFX into `<output-dir>/composition/assets/`
-
-## Hyperframes Instructions
-Load the composition-building Hyperframes domain skills — `hyperframes-core` (composition contract + `data-*` timing), `hyperframes-animation` (motion), `hyperframes-creative` (design spec, beats, audio-reactive), `hyperframes-keyframes` (seek-safe keyframes), and `hyperframes-cli` (lint/check/render). /showtime is its own workflow: do not enter the `hyperframes` entry-point intent interview and do not route into its generic promo / launch-video workflow. Prefer native Hyperframes conventions over anything in `/showtime`.
-
-Requirements:
-- Show at least one real UI, copy, or visual element from the source. For a website or images, reuse the captured screenshots and assets from their files. For an idea, show designed UI mockups.
-- Keep all text readable in the final render.
-- Keep the video within 15-25 seconds, or at the requested --duration (at most 60).
-- Include the planned music/SFX layer unless audio was explicitly disabled or documented as intentionally silent.
-- Treat `/showtime` audio notes as guidance, not a fixed cue sheet. Choose SFX after the visual animation exists.
-- Treat music cue metadata as optional timing hints. Hyperframes decides exact animation timing and should ignore cues that hurt readability, scene pacing, or the product story.
-- Major reveals may move toward nearby strong cues within about 0.15s. Smaller entrances may align to nearby beat points within about 0.10s. Use only 1-3 strong cue locks in a 15-25s video unless the edit clearly benefits from more.
-- Use SFX to support motion and interaction: card sounds for card-like reveals, short announcement cues for major payoffs, key/click sounds for text or user actions, and restraint when the edit is already busy.
-- Honor planned music treatment such as fade-outs, ducking, beat-aligned reveals, or letting a final SFX ring over the music, using the best Hyperframes-supported implementation.
-- When music is present and the treatment is not `none`, consider Hyperframes audio-reactive workflow: extract audio data and use RMS/frequency bands for subtle, brand-specific motion. Good targets are glow, depth, background warmth, card presence, title emphasis, or other existing visual elements. Avoid waveform/equalizer visuals, musical-note graphics, generic particle systems, strobing, or heavy pulsing.
-- Use local assets for audio and any required runtime/media dependencies when possible.
-- Run `hyperframes check` before render — it is showtime's single gate.
-```
-
-The brief is the boundary: if a detail belongs to product positioning, copy, tone, source material, or selection of moments, `/showtime` should specify it. If a detail belongs to composition implementation, Hyperframes should decide it.
-
----
-
-## Audio asset preparation
-
-Read [audio.md](audio.md). Copy the planned music into `<output-dir>/composition/assets/music/` before building the composition.
+## Start
 
 ```bash
-mkdir -p <output-dir>/composition/assets/music
-cp <skill-dir>/assets/music/<track>.mp3 <output-dir>/composition/assets/music/
+mkdir -p <output-dir>
+cp -R <skill-dir>/template <output-dir>/composition
+mkdir -p <output-dir>/composition/assets/fonts
+cp <skill-dir>/engine/cine.js <output-dir>/composition/assets/cine.js
 ```
 
-`<skill-dir>` is this skill's own directory (see "Skill directory" in `SKILL.md`).
+`composition/` then has `index.html`, `film.js`, `cues.js`, `assets/`. Copy the product's own fonts to `assets/fonts/`, add an `@font-face` for each in `index.html`, and list them in `cine.ready([...])`. Copy screenshots and logos to `assets/`. Everything is local: no CDN, no remote images.
 
-Hyperframes copies any SFX it selects into the same `assets/` tree after choosing exact files.
+Length and size live in a few places that must agree: `data-duration` on the root and on the audio, `length` in `cues.js`, `data-width`/`data-height` and the canvas size.
 
----
-
-## Voiceover (only when the user explicitly asks)
-
-Voiceover is disabled unless the user explicitly requests it, for example
-with `--voice` or "narrate this". Do not offer or enable narration during a
-normal `/showtime` run.
-
-When voice is disabled, do not write a voiceover script, generate narration,
-transcribe audio, duck music, add a voice track, or merge narration into the
-video. The normal video export must remain entirely voice-agnostic.
-
-When voice is enabled, write the narration lines into `showtime-plan.md` under a
-`## Voiceover script` section, then generate the audio through Kokoro:
+## 1. Sound first
 
 ```bash
-npx hyperframes tts "<narration text or path to script>" \
-  --voice af_heart \
-  --output <output-dir>/composition/assets/voiceover.wav
+uv run <skill-dir>/scripts/score.py list --mood cinematic
+uv run <skill-dir>/scripts/score.py fit trailer --length 25 --drop 14.4
 ```
 
-If the user wants a different Kokoro voice, run `npx hyperframes tts --list`
-to see the available options. The command above is the voice implementation
-for this PR and should be used directly.
+Put the returned `parts`, `bpm` and beat in `cues.js`. In the film, `beats(CUES.bpm, CUES.beat0)` then gives every beat. Setting `beat0` to the drop makes `b(0)` the drop, which reads well in the code. See [audio.md](audio.md).
 
-Wire it into the composition on its own track. Music ducks to 0.12–0.15 for the duration of the voiceover, then returns to its normal level:
+## 2. Block it out
 
-```html
-<audio id="vo" data-start="0" data-track-index="3" data-volume="1" src="assets/voiceover.wav"></audio>
+Write all shots with the right times, cameras and plain textures. Look at one still per shot before adding detail:
+
+```bash
+cd <output-dir>/composition
+npx hyperframes snapshot --at 0.3,1.2,2.4,...
 ```
 
-Scene durations must flex to match the generated audio — check the WAV duration after generation and adjust `data-duration` values accordingly. Do not hardcode scene lengths when voiceover is present; let the voice set the pace.
+Read the contact sheet. Fix story, framing and order now. This is the cheapest moment.
 
----
+## 3. Finish it
 
-## Audio-reactive extraction (when music is present)
+Real interface textures, light, depth of field, the swarm, type, kicks on the hits. Then effects in `cues.js`, on the same times as the picture:
 
-When music is present and the treatment is not `none`, the composition can react to per-frame audio data. **Delegate the extraction to the Hyperframes audio-reactive workflow** — `/showtime` does not ship an extraction script and must not hardcode a path to one.
+```bash
+uv run <skill-dir>/scripts/score.py mix cues.js assets/score.wav
+```
 
-In the composition step, follow the audio-reactive guidance owned by the `hyperframes-creative` skill (let that skill locate its own files). It owns the data format, the extraction helper (which ships with that skill, not with `/showtime`, so don't hardcode a path to it), and the per-frame sampling pattern. Ask Hyperframes to extract the audio data and wire at least one visual element to it.
+Run `mix` again after every change in `cues.js`. `index.html` plays `assets/score.wav` as the only audio track. With both `--no-music` and `--no-sfx`, remove the `<audio>` element.
 
-If extraction is unavailable (no helper, or ffmpeg missing), note it in the brief and skip audio-reactive — do not block the render.
+## 4. Look hard at the difficult moments
 
----
+Stills at rest always look fine. Take them 0.05, 0.15 and 0.3 s after every cut, hit and transition, and in the middle of every transformation. Check:
 
-## Beat sync (when a cue source is available)
+- [ ] Nothing white is burnt out; text on panels is still there during a kick.
+- [ ] What should be in front is in front (list order, `sort`).
+- [ ] No headline is covered or lies over busy, bright material.
+- [ ] Counters end on the exact number shown elsewhere.
+- [ ] The object of the film can be followed through every cut.
+- [ ] Panels do not leave the frame by accident.
 
-Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled preset, `analyze_music_cues.py` on any track (needs Python; run via `uv`), or `npx hyperframes beats` (no Python; needs Hyperframes ≥ 0.6.99). The rich sources (preset / `analyze_music_cues.py`) give two arrays; `hyperframes beats` gives one.
+## Voice
 
-- **`strongCues`** — high-intensity beats (drops, swells, accents). Use for **major moments**: scene transitions, hero reveals, match payoff, logo landing. Lock 1–3 per video. With `hyperframes beats` (no `strongCues`), take the highest-`strength` beats instead.
-- **`beats`** — the full beat grid. Use to **snap small sequential events** into the music's pulse: cards arriving one by one, stats popping in, sequenced SFX hits.
+Only with `--voice`. Write the lines in the plan, generate them, and let their length set the shots:
 
-### How to implement
+```bash
+npx hyperframes tts "<text>" --voice af_heart --output assets/voice.wav
+```
 
-**Major moments (strong cues):**
-1. Load the cue source: the preset/analysis JSON (`strongCues` + `beats`), or the beat-grid JSON that `hyperframes beats` writes (a plain beat list; see the current hyperframes-cli skill for its location).
-2. Pick 1–3 strong timestamps near a planned major visual moment — `strongCues`, or the highest-`strength` beats.
-3. Shift the reveal's start time to land within ±0.15s of the cue.
-4. Mark it: `// beat-locked: 5.80s`
+Add to `cues.js`: `{ "at": 1.2, "file": "assets/voice.wav", "land": "start", "db": -4, "duck": 9, "hold": true }`. `hold` keeps the music down for the whole line.
 
-**Sequential events (beats):**
-1. Decide how many sequential items there are (e.g. 3 stats, 4 profile cards).
-2. Find the nearest beat to your intended start time for the first item.
-3. Use consecutive beats from that point for each subsequent item — snap each within ±0.10s of a beat timestamp.
-4. Mark it: `// beat-grid: stat 1 at 12.65s, stat 2 at 13.17s, stat 3 at 13.70s`
-
-**Readable text vs the beat grid:** if the sequential items are text the viewer reads (stat labels, list rows, callouts) and the beats are close (under ~0.6s apart at fast tempos), do not reveal a new line on every beat — it outruns reading (this rushed the bicycles spec rows). Snap to every other beat, or reveal them quickly and hold the full set on screen afterward. Non-text accents (glows, dots, ticks) may still hit every beat. See the reading-time floor in `step-2-plan.md`.
-
-This gives you two layers of musicality: the big moments land on the strongest hits, and the small events tick along with the pulse.
-
-Do not force every tween onto a beat — readability and scene pacing come first. If snapping a tween to a beat hurts copy legibility or the product story, use the natural timing instead.
-
-If SFX are enabled, also pass `<skill-dir>/assets/sfx/sfx-analysis.md` as selection guidance. Prefer low high-frequency-risk files for repeated or polished moments. SFX on sequential events should fire at the same timestamp as the visual — the sound and motion land together.
-
----
-
-## Call Hyperframes
-
-After `<output-dir>/showtime-plan.md`, `<output-dir>/composition-brief.md`, and selected audio assets exist:
-
-1. Load the Hyperframes domain skills (`hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /showtime is its own workflow — do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
-2. Pass Hyperframes the composition brief, the showtime plan, and the source files it should reference.
-3. Let Hyperframes choose the implementation details.
-4. Run Hyperframes check (the single gate before render).
-5. Render to `<output-dir>/showtime.mp4`.
-
-Do not manually copy stale composition snippets from this skill into the output. The point of delegating is to benefit from the latest Hyperframes guidance.
-
----
-
-## Self-review checklist
-
-Before moving to delivery, verify:
-
-- [ ] `<output-dir>/composition-brief.md` exists.
-- [ ] The brief clearly identifies the exact product moments to show.
-- [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/showtime` template.
-- [ ] Music file is copied into `<output-dir>/composition/assets/music/`.
-- [ ] At least one visual element subtly reacts to the music (audio-reactive treatment present), or extraction failure is documented.
-- [ ] At least 1 major tween is beat-locked to a strong cue (a `strongCue`, or the highest-`strength` beat from `hyperframes beats`) within ±0.15s, marked `// beat-locked` (or natural timing was chosen for readability).
-- [ ] Sequential events (cards, stats, list items) snap to consecutive `beats[]` timestamps (±0.10s), marked `// beat-grid` (or natural timing was chosen for readability).
-- [ ] The composition shows at least one real UI, copy, or visual element from the source (designed mockups for an idea).
-- [ ] Total duration is 15-25 seconds, or the requested --duration (at most 60).
-- [ ] Hyperframes check passes, or any blocker is documented for the user.
+**Gate:** `npx hyperframes check` passes, `mix` reports about -14 LUFS, and you have looked at stills of every cut, hit and transformation.
