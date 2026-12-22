@@ -70,9 +70,16 @@ Use an effect because the story does that thing at that moment.
 | falls into place | `spring` per item, staggered over the beat |
 | is read | a scan line and rows that lift off the page |
 | is chosen | the row or card comes forward in z with a shadow, the rest dims |
-| time or place changes | one transition: `zoom`, `iris` from the clicked button, `leak`, `wipe` |
+| time or place changes | one transition: `zoom`, `iris` from the clicked button, `leak`, `wipe`, `whip` |
+| there are very many of them | `reel` on a swarm wall or on a ring around the words |
+| it goes somewhere, or is everywhere | `globe` with an `arc` that stays in the film |
+| something bursts out | `ink`, on the drop, once |
+| is asked | `typed`, then the send button is the cut |
+| is switched on | the light of the switch is the light of the next shot |
 
 Hard cuts are the default. Two or three designed transitions per film are enough. `glitch` and `flash` once at most.
+
+Glass, silk, fire and worlds are easy to add and mean nothing by themselves. Use one only if the product has a reason for it. A film about the engine itself is the exception.
 
 ## 8. Things that make a film look cheap
 
@@ -81,6 +88,7 @@ Hard cuts are the default. Two or three designed transitions per film are enough
 - Everything arriving at the same time, with the same ease.
 - Glows, particles and gradients with no link to the product.
 - A new style in every shot. Fix two or three colours, one lamp setup, one grade for the whole film.
+- Screens with visible content in a wall or ring that nobody checked. Every clip in a `reel` is published: look at each one for names, prices and addresses.
 - Three or more full-screen flashes in one second. That is unsafe for photosensitive viewers; `review.py` counts them.
 
 ## Tone

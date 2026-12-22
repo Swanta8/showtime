@@ -2,6 +2,19 @@
 
 All notable changes to Showtime by jimme.xyz are listed here. Versions follow [semver](https://semver.org/).
 
+## 2.1.0 — 2026-12-22
+
+More to look at, and more ways to get from one picture to the next.
+
+- **Solid shapes:** curved screens, rings, spheres, and tori, in matte, glass, soap film, satin, and sun. One shape can turn into another, wave, ripple, or burn away.
+- **Moving pictures:** `reel.py` packs clips into one sheet, so a wall or ring of hundreds of screens can all play.
+- **The globe:** dotted continents, places, and routes that pass behind the earth. The land mask comes from Natural Earth (public domain).
+- **Paint and light:** ink splashes and coronas.
+- **Type:** text on a curve, and typing with a caret.
+- **Seven new transitions:** pixel, seam, bands, ink, cells, whip, and ripple.
+- HTML panels are parsed in an inert document, and scripts and frames in them are removed.
+- A node with width or height 0 is skipped instead of stopping the film.
+
 ## 2.0.0 — 2026-12-22
 
 Showtime is now a cinematic film builder for agents.
