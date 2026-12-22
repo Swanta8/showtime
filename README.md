@@ -108,7 +108,7 @@ You get a `showtime-output/` folder with the plan, the film's source, a review (
 ## How it works
 
 1. **Direct.** The agent reads the source and looks for one idea: one object from your product that goes through the whole film and keeps changing. It picks a track and puts the biggest change on the drop.
-2. **Build.** The film is written for **Cine**, a small WebGL2 engine in this repo without dependencies. Every frame is computed 16 to 96 times across the shutter and the lens, so motion blur and depth of field are real.
+2. **Build.** The film is written for **Cine**, a small WebGL2 engine in this repo without dependencies. Every frame is computed 16 to 96 times across the shutter and the lens, so motion blur and depth of field are real. It draws curved screens, glass, silk, ink, a globe with routes, and walls of playing video, and has fifteen transitions.
 3. **Score.** `score.py` cuts the track so its drop and its own ending land in the right place, adds effects from the same cue sheet as the picture, and masters it to -14 LUFS.
 4. **Review.** `review.py` measures pace, still stretches, flashes, and loudness, and makes a contact sheet and phone-size frames. The agent looks, fixes, and renders again.
 
