@@ -1,0 +1,903 @@
+{
+ "trailer": {
+  "file": "trailer.opus",
+  "mood": "cinematic orchestral trailer, single hits with silence between them, then a full build and a hard stop",
+  "title": "Trailer",
+  "artist": "Alexander Nakarada",
+  "license": "CC BY 4.0",
+  "source": "https://creatorchords.com/music/trailer/",
+  "credit": "Music: Trailer by Alexander Nakarada (https://creatorchords.com). Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "cedb0eb0b1f8e550063f6ff1434cbd1f10eff688ba38a6e878e07a0da20966fc",
+  "duration": 112.0,
+  "bpm": 135.0,
+  "zero": 1.612,
+  "drops": [
+   {
+    "t": 5.168,
+    "beat": 8,
+    "rise_db": 31.5
+   },
+   {
+    "t": 17.612,
+    "beat": 36,
+    "rise_db": 43.1
+   },
+   {
+    "t": 21.168,
+    "beat": 44,
+    "rise_db": 22.1
+   },
+   {
+    "t": 24.723,
+    "beat": 52,
+    "rise_db": 21.6
+   },
+   {
+    "t": 28.279,
+    "beat": 60,
+    "rise_db": 21.5
+   },
+   {
+    "t": 31.834,
+    "beat": 68,
+    "rise_db": 22.0
+   },
+   {
+    "t": 63.834,
+    "beat": 140,
+    "rise_db": 38.1
+   }
+  ],
+  "breaks": [
+   {
+    "t": 3.39,
+    "beat": 4
+   },
+   {
+    "t": 6.945,
+    "beat": 12
+   },
+   {
+    "t": 12.279,
+    "beat": 24
+   },
+   {
+    "t": 15.834,
+    "beat": 32
+   },
+   {
+    "t": 19.39,
+    "beat": 40
+   },
+   {
+    "t": 22.945,
+    "beat": 48
+   },
+   {
+    "t": 26.501,
+    "beat": 56
+   },
+   {
+    "t": 30.056,
+    "beat": 64
+   },
+   {
+    "t": 60.279,
+    "beat": 132
+   },
+   {
+    "t": 62.056,
+    "beat": 136
+   },
+   {
+    "t": 97.612,
+    "beat": 216
+   }
+  ],
+  "ending": 96.943,
+  "bars": "80834627086878687989898989899999954999898989998999999866554300"
+ },
+ "hiding-your-reality": {
+  "file": "hiding-your-reality.opus",
+  "mood": "cinematic epic action, brass and synths, tense opening, driving",
+  "title": "Hiding Your Reality",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700081",
+  "credit": "\"Hiding Your Reality\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "9f749440940272030145516eb25d4d3865abbd65cb1cb1e887ec8c4bd0ad4b02",
+  "duration": 192.97,
+  "bpm": 107.0,
+  "zero": 0.017,
+  "drops": [
+   {
+    "t": 8.989,
+    "beat": 16,
+    "rise_db": 24.9
+   },
+   {
+    "t": 71.793,
+    "beat": 128,
+    "rise_db": 5.8
+   },
+   {
+    "t": 100.952,
+    "beat": 180,
+    "rise_db": 5.2
+   },
+   {
+    "t": 145.812,
+    "beat": 260,
+    "rise_db": 5.4
+   }
+  ],
+  "breaks": [
+   {
+    "t": 98.709,
+    "beat": 176
+   }
+  ],
+  "ending": 183.803,
+  "bars": "55666676788777767888788778887887999899989988566577876776788767877888888888887887786600"
+ },
+ "industrial-cinematic": {
+  "file": "industrial-cinematic.opus",
+  "mood": "cinematic industrial percussion and synths, suspense, driving",
+  "title": "Industrial Cinematic",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600047",
+  "credit": "\"Industrial Cinematic\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "f792764f51fa2f570a0ca53c5104c2fa93173c829b311505c221294f82cc19d2",
+  "duration": 244.43,
+  "bpm": 110.0,
+  "zero": 0.563,
+  "drops": [
+   {
+    "t": 164.199,
+    "beat": 300,
+    "rise_db": 5.7
+   }
+  ],
+  "breaks": [
+   {
+    "t": 218.745,
+    "beat": 400
+   },
+   {
+    "t": 236.199,
+    "beat": 432
+   }
+  ],
+  "ending": 226.923,
+  "bars": "777778888888788988888888877777788888666666676767777877776666666666666666666888899899998889888989899966554310000"
+ },
+ "big-drumming": {
+  "file": "big-drumming.opus",
+  "mood": "cinematic drums only, intense, leaves all the room to picture and effects",
+  "title": "Big Drumming",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100000",
+  "credit": "\"Big Drumming\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "0dedac47f745eb0721d80b4fae162e0a129abfa7426401dd6586406f53c59877",
+  "duration": 222.3,
+  "bpm": 104.632,
+  "zero": 2.016,
+  "drops": [
+   {
+    "t": 6.604,
+    "beat": 8,
+    "rise_db": 9.8
+   }
+  ],
+  "breaks": [
+   {
+    "t": 4.31,
+    "beat": 4
+   }
+  ],
+  "ending": 214.471,
+  "bars": "757888888888888887787888878888778888999898888888878888888888887777787888888878898888888998998000"
+ },
+ "gothamlicious": {
+  "file": "gothamlicious.opus",
+  "mood": "cinematic dark tension, short horns and marimba, slow build",
+  "title": "Gothamlicious",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900049",
+  "credit": "\"Gothamlicious\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "7eeeb57d02b4b9e9fabf93993a8d25a8975d25324d0d534b05aa52eecc46c22d",
+  "duration": 48.01,
+  "bpm": 82.491,
+  "zero": 0.726,
+  "drops": [
+   {
+    "t": 6.544,
+    "beat": 8,
+    "rise_db": 7.2
+   }
+  ],
+  "breaks": [],
+  "ending": 45.465,
+  "bars": "6677878898888884"
+ },
+ "ascend": {
+  "file": "ascend.opus",
+  "mood": "electronic trance, long clean intro and a very large drop",
+  "title": "Ascend",
+  "artist": "Tricks & Traps (tricksntraps)",
+  "license": "CC0 1.0",
+  "source": "https://opengameart.org/content/free-rhythm-game-music-pack-1",
+  "credit": null,
+  "sha256": "68f11bda9f8515b86b334d818f7b57721b013b0e4d0aab16e4499426221edc67",
+  "duration": 226.76,
+  "bpm": 130.0,
+  "zero": 1.837,
+  "drops": [
+   {
+    "t": 29.53,
+    "beat": 60,
+    "rise_db": 46.1
+   },
+   {
+    "t": 44.299,
+    "beat": 92,
+    "rise_db": 14.1
+   },
+   {
+    "t": 59.068,
+    "beat": 124,
+    "rise_db": 27.7
+   },
+   {
+    "t": 73.837,
+    "beat": 156,
+    "rise_db": 23.4
+   },
+   {
+    "t": 88.607,
+    "beat": 188,
+    "rise_db": 24.3
+   },
+   {
+    "t": 103.376,
+    "beat": 220,
+    "rise_db": 13.8
+   },
+   {
+    "t": 118.145,
+    "beat": 252,
+    "rise_db": 26.8
+   },
+   {
+    "t": 132.914,
+    "beat": 284,
+    "rise_db": 24.7
+   },
+   {
+    "t": 147.684,
+    "beat": 316,
+    "rise_db": 24.2
+   },
+   {
+    "t": 162.453,
+    "beat": 348,
+    "rise_db": 19.2
+   },
+   {
+    "t": 177.222,
+    "beat": 380,
+    "rise_db": 18.4
+   }
+  ],
+  "breaks": [
+   {
+    "t": 3.684,
+    "beat": 4
+   },
+   {
+    "t": 11.068,
+    "beat": 20
+   },
+   {
+    "t": 18.453,
+    "beat": 36
+   },
+   {
+    "t": 25.837,
+    "beat": 52
+   },
+   {
+    "t": 27.684,
+    "beat": 56
+   },
+   {
+    "t": 42.453,
+    "beat": 88
+   },
+   {
+    "t": 57.222,
+    "beat": 120
+   },
+   {
+    "t": 71.991,
+    "beat": 152
+   },
+   {
+    "t": 86.76,
+    "beat": 184
+   },
+   {
+    "t": 101.53,
+    "beat": 216
+   },
+   {
+    "t": 116.299,
+    "beat": 248
+   },
+   {
+    "t": 131.068,
+    "beat": 280
+   }
+  ],
+  "ending": 191.53,
+  "bars": "6656666666666649999999799999997999999959999999599999997999999979999999599999995999999959999999599999998555555654444445400"
+ },
+ "flying-temple": {
+  "file": "flying-temple.opus",
+  "mood": "electronic dance, melodic, clear drop",
+  "title": "Flying Temple",
+  "artist": "Tricks & Traps (tricksntraps)",
+  "license": "CC0 1.0",
+  "source": "https://opengameart.org/content/free-rhythm-game-music-pack-1",
+  "credit": null,
+  "sha256": "7d39d6fbe9ef412892c444db589580a5cd3ed32b6bec7505085f0b4d9fe490d9",
+  "duration": 136.88,
+  "bpm": 128.0,
+  "zero": 1.865,
+  "drops": [
+   {
+    "t": 11.24,
+    "beat": 20,
+    "rise_db": 7.0
+   },
+   {
+    "t": 20.615,
+    "beat": 40,
+    "rise_db": 27.0
+   },
+   {
+    "t": 35.615,
+    "beat": 72,
+    "rise_db": 26.5
+   },
+   {
+    "t": 50.615,
+    "beat": 104,
+    "rise_db": 25.8
+   },
+   {
+    "t": 95.615,
+    "beat": 200,
+    "rise_db": 26.4
+   }
+  ],
+  "breaks": [
+   {
+    "t": 7.49,
+    "beat": 12
+   },
+   {
+    "t": 18.74,
+    "beat": 36
+   },
+   {
+    "t": 33.74,
+    "beat": 68
+   },
+   {
+    "t": 48.74,
+    "beat": 100
+   },
+   {
+    "t": 93.74,
+    "beat": 196
+   },
+   {
+    "t": 123.74,
+    "beat": 260
+   }
+  ],
+  "ending": 131.239,
+  "bars": "566556666599999996999999968999999999999997999999969999999888888885555100"
+ },
+ "coming-home": {
+  "file": "coming-home.opus",
+  "mood": "electronic drum and bass, quiet half-time opening, then fast",
+  "title": "Coming Home",
+  "artist": "Nihilore",
+  "license": "CC BY 4.0",
+  "source": "https://www.nihilore.com/drum-n-bass",
+  "credit": "Coming Home by Nihilore (https://www.nihilore.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "08ed17286a8ffbe00d78b93cedfe4c500234d9166cb001b27919d98a6debfae8",
+  "duration": 225.23,
+  "bpm": 166.0,
+  "zero": 0.379,
+  "drops": [
+   {
+    "t": 56.764,
+    "beat": 156,
+    "rise_db": 5.1
+   },
+   {
+    "t": 116.042,
+    "beat": 320,
+    "rise_db": 5.3
+   }
+  ],
+  "breaks": [
+   {
+    "t": 1.825,
+    "beat": 4
+   },
+   {
+    "t": 4.716,
+    "beat": 12
+   },
+   {
+    "t": 7.608,
+    "beat": 20
+   },
+   {
+    "t": 10.499,
+    "beat": 28
+   },
+   {
+    "t": 13.391,
+    "beat": 36
+   },
+   {
+    "t": 19.174,
+    "beat": 52
+   },
+   {
+    "t": 22.066,
+    "beat": 60
+   },
+   {
+    "t": 197.005,
+    "beat": 544
+   },
+   {
+    "t": 198.451,
+    "beat": 548
+   },
+   {
+    "t": 210.017,
+    "beat": 580
+   },
+   {
+    "t": 220.138,
+    "beat": 608
+   }
+  ],
+  "ending": 204.231,
+  "bars": "53433142432210202666666667777777767776767778877787777777777787777777777877777777888898889888988888988899988998898888888888888888888888887777777775444443000"
+ },
+ "voltaic": {
+  "file": "voltaic.opus",
+  "mood": "electronic eighties action, galloping synth bass, a real break and drop",
+  "title": "Voltaic",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600056",
+  "credit": "\"Voltaic\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "696b84f50a96f27c06bbfaa18fa5512c7244a6b58ca36992d86b8f3a2788acb8",
+  "duration": 196.08,
+  "bpm": 120.0,
+  "zero": 1.517,
+  "drops": [
+   {
+    "t": 57.517,
+    "beat": 112,
+    "rise_db": 7.1
+   },
+   {
+    "t": 143.517,
+    "beat": 284,
+    "rise_db": 18.7
+   }
+  ],
+  "breaks": [
+   {
+    "t": 55.517,
+    "beat": 108
+   },
+   {
+    "t": 127.517,
+    "beat": 252
+   },
+   {
+    "t": 141.517,
+    "beat": 280
+   }
+  ],
+  "ending": 191.768,
+  "bars": "8888888888888888888988887775777888898889888988888888888888898887777777788888888989898889898988840"
+ },
+ "neon-laser-horizon": {
+  "file": "neon-laser-horizon.opus",
+  "mood": "electronic synthwave, bright, uplifting, fast",
+  "title": "Neon Laser Horizon",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000023",
+  "credit": "\"Neon Laser Horizon\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "116cde386e2ab0bebd7fa8549f84cc643e3fac15930777b1a54c0565d5fb7a5f",
+  "duration": 178.57,
+  "bpm": 160.0,
+  "zero": 0.762,
+  "drops": [
+   {
+    "t": 38.262,
+    "beat": 100,
+    "rise_db": 6.2
+   },
+   {
+    "t": 71.262,
+    "beat": 188,
+    "rise_db": 8.2
+   },
+   {
+    "t": 74.262,
+    "beat": 196,
+    "rise_db": 8.4
+   },
+   {
+    "t": 83.262,
+    "beat": 220,
+    "rise_db": 6.9
+   },
+   {
+    "t": 86.262,
+    "beat": 228,
+    "rise_db": 8.5
+   },
+   {
+    "t": 123.762,
+    "beat": 328,
+    "rise_db": 5.7
+   },
+   {
+    "t": 126.762,
+    "beat": 336,
+    "rise_db": 5.1
+   },
+   {
+    "t": 132.762,
+    "beat": 352,
+    "rise_db": 10.0
+   },
+   {
+    "t": 135.762,
+    "beat": 360,
+    "rise_db": 8.2
+   },
+   {
+    "t": 144.762,
+    "beat": 384,
+    "rise_db": 7.5
+   },
+   {
+    "t": 147.762,
+    "beat": 392,
+    "rise_db": 7.2
+   }
+  ],
+  "breaks": [
+   {
+    "t": 63.762,
+    "beat": 168
+   },
+   {
+    "t": 72.762,
+    "beat": 192
+   },
+   {
+    "t": 122.262,
+    "beat": 324
+   },
+   {
+    "t": 125.262,
+    "beat": 332
+   },
+   {
+    "t": 134.262,
+    "beat": 356
+   },
+   {
+    "t": 158.262,
+    "beat": 420
+   },
+   {
+    "t": 159.762,
+    "beat": 424
+   },
+   {
+    "t": 171.762,
+    "beat": 456
+   },
+   {
+    "t": 173.262,
+    "beat": 460
+   }
+  ],
+  "ending": 158.639,
+  "bars": "7878888888888888888888878988889888888888887777776888888889888888888888888888888877877777868888888887878887555555542000"
+ },
+ "make-funk": {
+  "file": "make-funk.opus",
+  "mood": "playful funk, elastic bass, dry and light",
+  "title": "Make Funk",
+  "artist": "HoliznaCC0",
+  "license": "CC0 1.0",
+  "source": "https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/",
+  "credit": null,
+  "sha256": "4490f039aff47ca5f8e91712fd6f09ebfa5543369685b0d46b2f045dc554182a",
+  "duration": 163.01,
+  "bpm": 99.0,
+  "zero": 2.41,
+  "drops": [],
+  "breaks": [],
+  "ending": 157.878,
+  "bars": "888988898889898998898889888989898889888988898989988988898889998870"
+ },
+ "happy-beats-1": {
+  "file": "happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
+  "mood": "warm upbeat business beat",
+  "title": "Happy Beats & Business Moves Vol. 1",
+  "artist": "Sascha Ende",
+  "license": "CC BY 4.0",
+  "source": "https://ende.app/en/song/12866-happy-beats-business-moves-vol-1",
+  "credit": "\"Happy Beats & Business Moves Vol. 1\" by Sascha Ende (https://ende.app). Licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f",
+  "duration": 163.96,
+  "bpm": 120.0,
+  "zero": 1.993,
+  "drops": [
+   {
+    "t": 39.993,
+    "beat": 76,
+    "rise_db": 15.3
+   },
+   {
+    "t": 47.993,
+    "beat": 92,
+    "rise_db": 14.3
+   },
+   {
+    "t": 63.993,
+    "beat": 124,
+    "rise_db": 6.5
+   },
+   {
+    "t": 83.993,
+    "beat": 164,
+    "rise_db": 9.6
+   },
+   {
+    "t": 119.993,
+    "beat": 236,
+    "rise_db": 18.5
+   },
+   {
+    "t": 127.993,
+    "beat": 252,
+    "rise_db": 8.3
+   }
+  ],
+  "breaks": [
+   {
+    "t": 31.993,
+    "beat": 60
+   },
+   {
+    "t": 37.993,
+    "beat": 72
+   },
+   {
+    "t": 45.993,
+    "beat": 88
+   },
+   {
+    "t": 79.993,
+    "beat": 156
+   },
+   {
+    "t": 109.993,
+    "beat": 216
+   },
+   {
+    "t": 111.993,
+    "beat": 220
+   },
+   {
+    "t": 117.993,
+    "beat": 232
+   },
+   {
+    "t": 125.993,
+    "beat": 248
+   }
+  ],
+  "ending": 159.747,
+  "bars": "88888889999999877778888999999989999999887888888998899987777888799989898989899987"
+ },
+ "happy-beats-9": {
+  "file": "happy-beats-business-moves-vol-9-by-ende-dot-app.mp3",
+  "mood": "warm upbeat business beat",
+  "title": "Happy Beats & Business Moves Vol. 9",
+  "artist": "Sascha Ende",
+  "license": "CC BY 4.0",
+  "source": "https://ende.app/en",
+  "credit": "\"Happy Beats & Business Moves Vol. 9\" by Sascha Ende (https://ende.app). Licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "f5793597e520aa8fa9cce91086816fc1e15e3aac0128bcf375df51ba70c0dc63",
+  "duration": 113.64,
+  "bpm": 114.0,
+  "zero": 2.101,
+  "drops": [
+   {
+    "t": 16.838,
+    "beat": 28,
+    "rise_db": 10.6
+   },
+   {
+    "t": 67.365,
+    "beat": 124,
+    "rise_db": 16.8
+   },
+   {
+    "t": 84.207,
+    "beat": 156,
+    "rise_db": 11.5
+   }
+  ],
+  "breaks": [
+   {
+    "t": 14.733,
+    "beat": 24
+   },
+   {
+    "t": 50.522,
+    "beat": 92
+   },
+   {
+    "t": 82.101,
+    "beat": 152
+   },
+   {
+    "t": 98.944,
+    "beat": 184
+   },
+   {
+    "t": 101.049,
+    "beat": 188
+   },
+   {
+    "t": 105.259,
+    "beat": 196
+   }
+  ],
+  "ending": 109.209,
+  "bars": "7887887899989888999899877777777899989988999899877775"
+ },
+ "happy-beats-10": {
+  "file": "happy-beats-business-moves-vol-10-by-ende-dot-app.mp3",
+  "mood": "warm upbeat business beat, one minute long",
+  "title": "Happy Beats & Business Moves Vol. 10",
+  "artist": "Sascha Ende",
+  "license": "CC BY 4.0",
+  "source": "https://ende.app/en/song/12875-happy-beats-business-moves-vol-10",
+  "credit": "\"Happy Beats & Business Moves Vol. 10\" by Sascha Ende (https://ende.app). Licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09",
+  "duration": 60.0,
+  "bpm": 110.0,
+  "zero": 0.528,
+  "drops": [
+   {
+    "t": 46.346,
+    "beat": 84,
+    "rise_db": 28.0
+   }
+  ],
+  "breaks": [
+   {
+    "t": 44.165,
+    "beat": 80
+   }
+  ],
+  "ending": 58.909,
+  "bars": "888888888888888899997989888"
+ },
+ "happy-beats-11": {
+  "file": "happy-beats-business-moves-vol-11-by-ende-dot-app.mp3",
+  "mood": "warm upbeat business beat, relaxed",
+  "title": "Happy Beats & Business Moves Vol. 11",
+  "artist": "Sascha Ende",
+  "license": "CC BY 4.0",
+  "source": "https://ende.app/en",
+  "credit": "\"Happy Beats & Business Moves Vol. 11\" by Sascha Ende (https://ende.app). Licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "364a546834db4c0c2e3b3240eb6df03e98b7362230154b04c5c614442f6660d7",
+  "duration": 87.6,
+  "bpm": 114.0,
+  "zero": 2.096,
+  "drops": [
+   {
+    "t": 16.832,
+    "beat": 28,
+    "rise_db": 12.5
+   },
+   {
+    "t": 50.517,
+    "beat": 92,
+    "rise_db": 29.7
+   },
+   {
+    "t": 67.359,
+    "beat": 124,
+    "rise_db": 5.2
+   }
+  ],
+  "breaks": [
+   {
+    "t": 14.727,
+    "beat": 24
+   },
+   {
+    "t": 48.411,
+    "beat": 88
+   }
+  ],
+  "ending": 85.519,
+  "bars": "8888887999999988888888799999998888888888"
+ },
+ "happy-beats-12": {
+  "file": "happy-beats-business-moves-vol-12-by-ende-dot-app.mp3",
+  "mood": "warm upbeat business beat, clear bass drop",
+  "title": "Happy Beats & Business Moves Vol. 12",
+  "artist": "Sascha Ende",
+  "license": "CC BY 4.0",
+  "source": "https://ende.app/en",
+  "credit": "\"Happy Beats & Business Moves Vol. 12\" by Sascha Ende (https://ende.app). Licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+  "duration": 117.36,
+  "bpm": 110.0,
+  "zero": 2.17,
+  "drops": [
+   {
+    "t": 8.716,
+    "beat": 12,
+    "rise_db": 17.7
+   },
+   {
+    "t": 43.625,
+    "beat": 76,
+    "rise_db": 5.7
+   }
+  ],
+  "breaks": [
+   {
+    "t": 104.716,
+    "beat": 188
+   },
+   {
+    "t": 106.898,
+    "beat": 192
+   }
+  ],
+  "ending": 113.464,
+  "bars": "7778888888888898888888888888988898989899989999966776"
+ }
+}

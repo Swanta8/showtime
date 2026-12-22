@@ -6,7 +6,7 @@
 
 ![the /showtime launch site — you built it, now it is showtime](docs/assets/hero.png)
 
-Showtime is a Claude Code skill, run with `/showtime`, that turns your website, app, project, or idea into a short, professional demo video — music, motion, and share copy included. One command, powered by [Hyperframes](https://hyperframes.heygen.com/).
+Showtime is a Claude Code skill, run with `/showtime`, that turns your website, app, project, or idea into a short cinematic film: camera moves, depth of field, thousands of moving pieces, and a soundtrack cut to the beat. One command. It has its own film engine and is rendered by [HyperFrames](https://hyperframes.heygen.com/).
 
 Made by [jimme.xyz](https://jimme.xyz).
 
@@ -84,7 +84,9 @@ Add any of these after the source. They all combine.
 | `--tone <preset or description>` | The style: `default`, `polished`, `yc-parody`, `chaotic`, `deadpan`, `cinematic`, `app-store`, or your own words | Picked to fit the product |
 | `--title "<name>"` | The product name shown in the video | Taken from the source |
 | `--idea "<description>"` | Make a concept video of something that is not built yet | — |
-| `--voice` | Adds a voiceover (Kokoro, through Hyperframes) | Off |
+| `--track <name or file>` | One of the 16 bundled tracks, or your own audio file | Picked to fit |
+| `--voice` | Adds a voiceover (Kokoro, through HyperFrames) | Off |
+| `--classic` | Simple HTML scenes instead of the film engine | Off |
 | `--no-music` | Leaves out the music | Music on |
 | `--no-sfx` | Leaves out the sound effects | Sound effects on |
 
@@ -92,6 +94,7 @@ Examples:
 
 ```text
 /showtime --duration 45
+/showtime --track ascend --tone polished
 /showtime https://example.com --duration 30 --format vertical
 /showtime --tone "fake Series A launch from 2016"
 /showtime http://localhost:3000 --tone app-store --voice
@@ -100,22 +103,29 @@ Examples:
 
 ## What you get
 
-You get a `showtime-output/` folder with the plan, a composition brief, share copy, a poster image, and the rendered `showtime.mp4`. For a website or repo, the captured pages or cloned code sit in the same folder.
+You get a `showtime-output/` folder with the plan, the film's source, a review (measurements, contact sheet, phone-size frames), share copy, a poster image, and the rendered `showtime.mp4` at 60 frames per second. For a website or repo, the captured pages or cloned code sit in the same folder.
 
 ## How it works
 
-`/showtime` owns the story — the product angle, tone, and which moments to show. It reads the source (code, a captured website, a repo, your idea, or your screenshots), plans a storyboard, and hands a focused brief to [Hyperframes](https://hyperframes.heygen.com/), which builds, times, and renders the video.
+1. **Direct.** The agent reads the source and looks for one idea: one object from your product that goes through the whole film and keeps changing. It picks a track and puts the biggest change on the drop.
+2. **Build.** The film is written for **Cine**, a small WebGL2 engine in this repo without dependencies. Every frame is computed 16 to 96 times across the shutter and the lens, so motion blur and depth of field are real.
+3. **Score.** `score.py` cuts the track so its drop and its own ending land in the right place, adds effects from the same cue sheet as the picture, and masters it to -14 LUFS.
+4. **Review.** `review.py` measures pace, still stretches, flashes, and loudness, and makes a contact sheet and phone-size frames. The agent looks, fixes, and renders again.
+
+[HyperFrames](https://hyperframes.heygen.com/) turns the result into a video. A finished example is in [`skills/showtime/examples/factuur-analyzer/`](skills/showtime/examples/factuur-analyzer/).
 
 ## Requirements
 
 - An agent that supports Agent Skills — Claude Code, opencode, Codex CLI, or any agent with custom instructions (see "Also works with" above)
 - Node.js 22+
 - FFmpeg on `PATH`
-- Hyperframes CLI — `npx hyperframes` (check it with `npx hyperframes doctor`)
+- HyperFrames CLI — `npx hyperframes` (check it with `npx hyperframes doctor`)
+- [uv](https://docs.astral.sh/uv/) for the sound and review scripts; it fetches Python and the packages by itself
+- A machine with WebGL2 (any recent laptop); without it, use `--classic`
 
 ## What's in this repo
 
-- `skills/showtime/` — the skill, references, and bundled music + SFX
+- `skills/showtime/` — the skill: engine, template, example, scripts, references, music, and SFX
 - `docs/` — the launch site (GitHub Pages)
 - `.claude-plugin/` — plugin manifest + marketplace catalog
 - `.claude/skills/showtime/` — symlink → `skills/showtime/` (Claude Code discovery)
@@ -124,9 +134,9 @@ You get a `showtime-output/` folder with the plan, a composition brief, share co
 
 ## Credits
 
-- Music — [ende.app](https://ende.app/en) "Happy Beats / Business Moves"
+- Music — Alexander Nakarada, Kevin MacLeod, Nihilore, Sascha Ende, Tricks & Traps, and HoliznaCC0. Licences and credit lines: [`skills/showtime/assets/music/README.md`](skills/showtime/assets/music/README.md). Most tracks are CC BY 4.0: **publish the credit line with your film.** Showtime puts it in the share copy.
 - Sound effects — [Kenney](https://kenney.nl/)
-- Video generation — [Hyperframes](https://hyperframes.heygen.com/)
+- Rendering — [HyperFrames](https://hyperframes.heygen.com/)
 
 ## Contributing
 

@@ -1,47 +1,32 @@
 # Step 4: Validate, render, and deliver
 
-## Validate
+## Check and render
 
 ```bash
 cd <output-dir>/composition
-npx hyperframes check   # showtime's single pre-render gate — fix every error it reports
+npx hyperframes check
+npx hyperframes render --quality looks --output ../showtime.mp4
 ```
 
-Fix all errors. `check` is showtime's single pre-render gate — run it and fix everything it reports, including WCAG contrast failures (they gate as errors, not warnings). Each contrast finding carries a suggested compliant color, so apply it or adjust within the palette family and re-run `check` — most fixes need no screenshot. There is no per-element contrast escape hatch for real text; the only bypass is `check --no-contrast`, which skips the entire WCAG pass (all-or-nothing), not a way to accept one borderline element. For exact contrast thresholds, layout escape hatches, and reporting details, follow the current hyperframes-cli `check` guidance. `check`'s layout pass backstops the "keep all text readable" creative law — fix any reported overflow.
+Fix every error `check` reports. The film is drawn on a canvas, so `check` cannot judge contrast or layout inside it: that is your job in the next step. A 25 second film renders in about a minute.
 
-For a visual gut-check before rendering, optionally capture key frames:
+With `--classic`, offer `npx hyperframes preview` first and fix the contrast findings too.
+
+## Review
 
 ```bash
-npx hyperframes snapshot   # PNG key frames
+uv run <skill-dir>/scripts/review.py ../showtime.mp4 --cues cues.js --out ../review
 ```
 
-## Preview
+It measures pace, still stretches, flashes, black frames, loudness and peaks, and writes:
 
-```bash
-npx hyperframes preview
-```
+- `review/sheet.png`: two frames per second. **Read it.** Can you follow the object from start to end? Do two neighbouring moments look the same?
+- `review/phone.png`: the moments in `reads`, at 390 px wide. **Read it.** Every line that matters must be readable here.
+- `review/report.json`: the numbers, with `look_at` for what stands out.
 
-Tell the user the preview is running and give them the localhost URL. Invite them to check it before rendering.
+The numbers point at places to look; they do not prove the film is good. You cannot hear the mix: say so, and give the measured loudness.
 
-If the user approves or asks to render:
-
-## Render
-
-```bash
-npx hyperframes render --output ../showtime.mp4
-```
-
-This outputs to `<output-dir>/showtime.mp4` (one level up from the composition directory).
-
-For a faster iteration render:
-```bash
-npx hyperframes render --quality draft --output ../showtime.mp4
-```
-
-For final delivery:
-```bash
-npx hyperframes render --quality high --output ../showtime.mp4
-```
+Then be the hardest critic in the room. Name the three weakest moments and fix them. Take stills just after each change, render again, review again. Stop when a round finds nothing worth changing.
 
 ## Pick the poster frame
 
@@ -72,6 +57,14 @@ ffmpeg -y -i showtime.mp4 -i showtime.jpg \
 
 The poster (`showtime.jpg`) matches the video's dimensions because it was pulled from the same render, so the overlay lines up exactly. Keep `showtime.jpg` alongside — it's the custom-thumbnail asset for platforms that accept an upload (Instagram, TikTok, YouTube, Facebook, and the LinkedIn post editor) and the `poster="showtime.jpg"` image for any `<video>` that embeds the showtime (a gallery card, the user's site).
 
+## Smaller file
+
+The render is large (about 2 MB per second). Keep it as the master. For a website, make a second one:
+
+```bash
+ffmpeg -y -i showtime.mp4 -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart showtime.web.mp4
+```
+
 ## Write share copy
 
 Write `<output-dir>/share-copy.txt`.
@@ -83,7 +76,7 @@ The share copy should be:
 - For an **idea** source, honest that it is a concept or coming soon, never a claim that it already ships
 - Tone-matched to the showtime video
 
-`share-copy.txt` is the canonical single caption. Do not put multi-platform variants, long launch notes, or Product Hunt copy in this file.
+`share-copy.txt` is the canonical single caption. When the track has a `credit` in `library.json`, put that line at the end, word for word: the licence asks for it wherever the film is published. CC0 tracks need none. Do not put multi-platform variants, long launch notes, or Product Hunt copy in this file.
 
 If variants are useful, write them to a separate optional file:
 
@@ -153,11 +146,10 @@ After this step, `<output-dir>/` should contain:
   showtime.mp4                — the rendered video
   showtime.jpg                — the poster (best frame, for <video poster>)
   showtime-plan.md            — the plan and storyboard
-  composition-brief.md    — the Hyperframes handoff brief
+  review/                 — report, contact sheet, phone-size frames
+  composition-brief.md    — only with --classic
   share-copy.txt          — the share caption
-  composition/            — the Hyperframes project
-    index.html
-    ...
+  composition/            — the film: index.html, film.js, cues.js, assets/
   capture/                — website source only: the Hyperframes capture
   source/                 — repo source only: the shallow clone
 ```
@@ -167,5 +159,7 @@ After this step, `<output-dir>/` should contain:
 After everything is done, tell the user:
 - Where the video is (`<output-dir>/showtime.mp4`)
 - Where the share copy is
-- One sentence on what the video does creatively
+- The idea of the film in one sentence
+- What you could not check (for example that you cannot hear the sound)
+- The music credit, if the track needs one
 - Optionally: offer to re-roll a scene, change tone, or try a different angle

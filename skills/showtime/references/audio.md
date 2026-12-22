@@ -1,5 +1,44 @@
 # Audio reference
 
+## The score of a film
+
+`scripts/score.py` (run with `uv run`) makes the whole soundtrack as one file from the film's own `cues.js`, so picture and sound cannot drift apart.
+
+```bash
+score.py list [--mood cinematic]              # bundled tracks: mood, tempo, drops, licence
+score.py map  my-track.mp3 [--bpm 128]        # the same facts for any file
+score.py fit  trailer --length 25 --drop 14.4 # start point and splice: drop and real ending both land
+score.py mix  cues.js assets/score.wav        # music and effects, mastered to -14 LUFS, peaks under -1 dB
+```
+
+`fit` joins the first part of the film to the track's own ending. If `--drop` falls on the wrong drop, choose another with `--which`. Tempo detection can be off by a factor of 1.5 on your own files: pass `--bpm` when you know it.
+
+```json
+{ "length": 25.4, "bpm": 135, "beat0": 14.43, "loudness": -14,
+  "music": { "track": "trailer", "db": 0, "parts": [ { "at": 0, "from": 17.40 }, { "at": 17.9856, "from": 92.274 } ],
+             "cross": 0.03, "fadeIn": 0.01, "fadeOut": 0.8,
+             "dips": [ { "at": 14.0, "dur": 0.4, "db": -40 } ], "muffle": [ { "at": 12.0, "dur": 2.0, "hz": 420 } ] },
+  "reads": [ 2.2, 16.6 ],
+  "sfx": [ { "at": 0.88, "synth": "impact", "db": -7, "duck": 2 },
+           { "beat": 2, "file": "interface/drop_001.ogg", "db": -19, "repeat": 5, "every": 0.4444, "slope": 0.4, "pan": -0.3, "rate": 1.1 } ] }
+```
+
+- `track` is a library name or a file next to `cues.js`. `at` is seconds, `beat` counts from `beat0`.
+- `dips` pull the music away, for the breath before a hit. `muffle` puts it under water until the hit.
+- Effects are timed on where they **land**: a riser ends on the cue, a whoosh is loudest on it, a recorded file lands on its first loud moment (`"land": "start"` for its first sample).
+- Synths: `whoosh riser reverse impact sub braam shimmer tick glitch pulse`, length with `dur`. Files come from `assets/sfx/` or from the film's own folder.
+- `duck` lowers the music for a moment by that many dB; with `"hold": true` for the whole sound.
+
+**Taste.** Every visible hit gets a sound and every sound has something visible. Three levels: hits at -2 to -9 dB, movements at -11 to -17, texture at -18 to -24. One `braam` per film, on the drop. Two or three sounds from the product's own world (paper, keys, coins) do more than ten generic whooshes. `mix` prints `music_vs_effects_db`: 1 to 5 is healthy.
+
+**Tracks and credit.** See `assets/music/README.md`. Most tracks are CC BY 4.0: the `credit` line from `library.json` must be published with the film.
+
+Everything below is the sound library, and the older workflow for `--classic`.
+
+---
+
+## Sound effects
+
 All SFX are CC0 (Kenney.nl, public domain). Music and SFX should be used by default unless the user passes `--no-music`, `--no-sfx`, the required assets are missing, or the plan explicitly chooses silence as the strongest creative move.
 
 Bias toward a smooth, professional result: one tasteful music bed plus a small number of well-timed SFX usually feels better than silence.
@@ -216,7 +255,9 @@ Scene 2 — Reveal — 3s
 
 ### Available tracks
 
-All tracks are "Happy Beats / Business Moves" by ende.app. Upbeat, clean, corporate-adjacent. Good across multiple tones.
+`score.py list` shows all 16 tracks.
+
+For `--classic` the five below have ready-made cue files; every other track works through `score.py map`.
 
 | Filename | Duration | Character | Best for |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 ---
 name: showtime
-description: Turn a project, website, app, GitHub repo, idea, or set of screenshots into a short, polished, shareable demo or launch video using Hyperframes. Use when someone says "/showtime", "it's showtime", "make a launch video", "make a demo video of this site", "turn this URL into a video", "turn this idea into a video", or wants to share what they built. Works from the current project code by default; a URL, repo link, idea, or image paths in the invocation switch the source.
+description: Make a cinematic launch or demo video of a project, website, app, GitHub repo, idea, or screenshots: a directed film with camera moves, depth of field, motion blur, thousands of moving pieces and a soundtrack cut to the beat. Use when someone says "/showtime", "it's showtime", "make a launch video", "make a trailer for this app", "make a demo video of this site", "turn this URL into a video", "turn this idea into a video", or wants to show what they built. Works from the current project code by default; a URL, repo link, idea, or image paths in the invocation switch the source.
 ---
 
 # /showtime
@@ -14,15 +14,15 @@ invocation contains `--voice`, set `voice.enabled = true`. Enable narration
 only for that run. Do not enable narration automatically and do not fall back
 to the normal no-voice workflow.
 
-`/showtime` turns a project, website, app, idea, or set of screenshots into a short, polished, shareable demo video using Hyperframes. It is opinionated and fun, and it always shows the real thing when there is one.
+`/showtime` turns a project, website, app, idea, or set of screenshots into a short cinematic film of the real product. You are the director and the editor: one idea, one object that goes through the whole film, cut to music.
 
 ## What this skill does
 
 1. Reads the source to understand the product: the current project code, a live website, a GitHub repo, an idea, or screenshots.
-2. Plans a short showtime concept specific to this product.
-3. Scripts and storyboards the video.
-4. Hands a focused composition brief to Hyperframes.
-5. Validates, renders, and writes share copy.
+2. Finds the one idea of the film and writes a shot list on the beats of a chosen track.
+3. Builds the film with Cine, the engine that ships with this skill (WebGL2: 3D camera, real motion blur and depth of field, swarms, type, transitions, colour).
+4. Mixes the soundtrack from the same cue sheet as the picture.
+5. Renders with HyperFrames, measures the result, looks at it critically, fixes it, and writes the share copy.
 
 ## Parsing the invocation
 
@@ -32,6 +32,7 @@ The user may invoke with natural language or flags:
 /showtime
 /showtime --tone chaotic
 /showtime --tone polished --format vertical
+/showtime --track ascend --duration 20
 /showtime this. Make it feel like a ridiculous startup launch.
 /showtime https://example.com
 /showtime http://localhost:3000 --tone app-store
@@ -47,6 +48,8 @@ Parse these options:
 | `--tone` | preset or freeform description | inferred |
 | `--format` | `landscape`, `vertical`, `square` | `landscape` |
 | `--duration` | seconds, up to 60 | auto (15-25s) |
+| `--track` | a name from `score.py list`, or a path to your own audio file | chosen to fit |
+| `--classic` | flag: HTML scenes instead of the film engine | film engine |
 | `--no-music` | flag | music on |
 | `--no-sfx` | flag | sfx on |
 | `--title` | string | inferred from project |
@@ -66,7 +69,7 @@ Pick exactly one primary source from the invocation, in this order:
 
 Images can also be added next to another source as extra UI material. Record the chosen source at the top of `showtime-plan.md`. Each source has its own inspection path in Step 1.
 
-Voice is opt-in. If `--voice` is present, use Kokoro via Hyperframes and do
+Voice is opt-in. If `--voice` is present, use Kokoro via HyperFrames and do
 not add any provider-selection logic. The voice workflow is intentionally
 single-provider.
 
@@ -114,39 +117,35 @@ Inspect the chosen source (project, website, repo, idea, or images) and extract 
 
 ---
 
-## Step 2: Plan and storyboard
+## Step 2: Direct it on paper
 
-**Read:** [references/step-2-plan.md](references/step-2-plan.md)
+**Read:** [references/directing.md](references/directing.md), then [references/step-2-plan.md](references/step-2-plan.md)
 
-Write `<output-dir>/showtime-plan.md` (where `<output-dir>` is `showtime-output/` or the timestamped variant chosen above). Answer the planning rubric. Commit to a creative angle. Write the beat-by-beat storyboard including scenes, text, timing, transitions, and SFX cues.
+Write `<output-dir>/showtime-plan.md`: the one-sentence idea, the track with its drop and final hit, and the shot list.
 
-When music is selected, include a compact `Music cue guidance` section: read the bundled track's cue preset from `<skill-dir>/assets/music/cues/` if present, otherwise note cues will be detected at composition time (any track now supports beat sync — see `references/audio.md`). Cue metadata is optional timing guidance only: story, readability, pacing, and product clarity stay primary.
-
-**Gate:** `<output-dir>/showtime-plan.md` exists with a full storyboard. Scene durations sum to 15–25 seconds, or to the requested `--duration` (at most 60).
+**Gate:** The idea fits this product only. Every shot continues the object, a shape, a position or a direction from the shot before it. The biggest change of state is on the drop. Shot times add up to 15-25 seconds, or to the requested `--duration` (at most 60).
 
 ---
 
-## Step 3: Hand off to Hyperframes
+## Step 3: Build the film
 
-**Read:** The Hyperframes domain skills — `hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`. /showtime is its own workflow: do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
-**Read:** [references/step-3-compose.md](references/step-3-compose.md)
-**Read:** [references/audio.md](references/audio.md)
+**Read:** [references/engine.md](references/engine.md), [references/step-3-compose.md](references/step-3-compose.md), [references/audio.md](references/audio.md)
 
-Write the composition brief and use Hyperframes to create the video implementation in `<output-dir>/composition/`.
+Copy `<skill-dir>/template/` to `<output-dir>/composition/`, add the engine, then build: sound, blocking, detail, effects. `examples/factuur-analyzer/` is a finished film to learn from.
 
-`/showtime` owns the product angle, source material, storyboard, tone, format, audio selection, music cue guidance, and delivery expectations. Hyperframes owns the concrete composition structure, exact animation timing, animation mechanics, runtime choices, linting rules, and render workflow.
+With `--classic`, follow [references/classic.md](references/classic.md) instead.
 
-**Gate:** `npx hyperframes check` passes with zero errors inside `<output-dir>/composition/` (the single browser gate before render — see hyperframes-cli for what it audits).
+**Gate:** `npx hyperframes check` passes, the mix measures about -14 LUFS, and you have looked at stills just after every cut, hit and transformation.
 
 ---
 
-## Step 4: Validate, render, and deliver
+## Step 4: Render, review, deliver
 
 **Read:** [references/step-4-deliver.md](references/step-4-deliver.md)
 
-Validate, preview, render to `<output-dir>/showtime.mp4`, pick the best poster frame into `<output-dir>/showtime.jpg`, bake that poster as the video's frame 0 so it's the idle thumbnail everywhere, and write `<output-dir>/share-copy.txt`.
+Render, run `review.py`, look at the contact sheet and the phone-size frames, and fix what is weak. The first render is never the film: plan at least one round of changes.
 
-**Gate:** `<output-dir>/showtime.mp4` exists. A best-frame poster `<output-dir>/showtime.jpg` is picked (not an arbitrary frame) and baked as frame 0 of `showtime.mp4`. Share copy is written.
+**Gate:** `<output-dir>/showtime.mp4` exists and `review.py` has no open remarks (or you can explain each one). Poster `<output-dir>/showtime.jpg` is baked in as frame 0. `<output-dir>/share-copy.txt` includes the music credit when the track needs one.
 
 ---
 
@@ -158,12 +157,12 @@ Full definitions: [references/tones.md](references/tones.md)
 
 | Tone | Energy | One-liner |
 |---|---|---|
-| `default` | Playful, clean, postable | The good-vibes default |
+| `default` | Playful, clean, postable | Good vibes, light touch |
 | `polished` | Serious, elegant | For projects that are not jokes |
 | `yc-parody` | Deadpan startup energy | Fake seriousness applied to absurd projects |
 | `chaotic` | Fast, loud, aggressive | Over-the-top and unhinged |
 | `deadpan` | Calm, dry, understated | The joke is that nothing is a joke |
-| `cinematic` | Dramatic, trailer-scale | Big motion, bigger claims |
+| `cinematic` | Dramatic, trailer-scale | The default when nothing else is asked |
 | `app-store` | Smooth, feature-card clean | Corporate but not boring |
 
 Always allow a freeform creative direction to refine or override the preset.
@@ -186,11 +185,15 @@ These apply to every showtime video regardless of tone.
 
 **The hook is everything.** The first 2 seconds determine whether someone keeps watching. Plan the hook before anything else.
 
+**One object.** Something from the product goes through the whole film and keeps changing. If a shot could be left out without anyone missing it, leave it out.
+
+**Cut to the music.** The drop and the final hit of the track are fixed; the film is built around them.
+
 **Funny earns its place.** Humor should come from the project's absurdity, not from trying to be funny.
 
 **Pattern:**
 ```
-Hook (2-3s) → Reveal (2-4s) → 2-3 sharp highlights (5-12s) → Punchline/outro (2-4s)
+Inside the action (1s) → Scale and hook line (3s) → Order (3s) → One item, close and calm (3s) → Breath → DROP: the big change (1s) → Proof (4s) → Object becomes logo (3s)
 ```
 
-Adapt this. Not every project needs exactly 3 highlights. The pattern is a starting shape, not a template.
+This is a starting shape, not a template. Find the order that fits the idea.
