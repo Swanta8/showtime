@@ -65,6 +65,7 @@ Use an effect because the story does that thing at that moment.
 | The story does this | Use |
 |---|---|
 | breaks open, is analysed, is counted | `tiles` + `swarm` |
+| is built, stacked, or compared by height | `blocks`: a city, containers, bars you can walk past |
 | many become one | `swarm` to a small `sphere`, or a flock of nodes with one target |
 | becomes something else | the same swarm, `pos` of the next thing; or a match cut with `locate` |
 | falls into place | `spring` per item, staggered over the beat |
