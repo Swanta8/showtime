@@ -158,4 +158,4 @@ A match cut: `cine.locate(cam, [x, y, z])` returns where a point is on screen, s
 
 ## Speed
 
-A 25 s film at 1080p60 renders in about 40 s on a laptop GPU. For a quick look open `index.html?samples=4`, or set `window.CINE_SAMPLES = 4` before the film loads. Hundreds of nodes and ten thousand pieces are fine. Thousands of nodes are not: use a swarm.
+A 25 s film at 1080p60 renders in about 40 s on a laptop GPU, and in 4K in about two minutes. Scenes are always written in the size of the canvas (1920x1080): a 4K render (`--resolution landscape-4k`) only draws more pixels. To force it elsewhere, pass `scale: 2`; `cine.scale` holds the value. For a quick look open `index.html?samples=4`, or set `window.CINE_SAMPLES = 4` before the film loads. Hundreds of nodes and ten thousand pieces are fine. Thousands of nodes are not: use a swarm.

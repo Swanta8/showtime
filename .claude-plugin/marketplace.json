@@ -10,7 +10,7 @@
       "name": "showtime",
       "source": "./",
       "description": "Showtime by jimme.xyz: turn a project, website URL, GitHub repo, idea, or screenshots into a short cinematic film, cut to music.",
-      "version": "2.1.0"
+      "version": "2.2.0"
     }
   ]
 }

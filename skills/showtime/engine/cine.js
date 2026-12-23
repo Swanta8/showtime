@@ -206,7 +206,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vec3(0,0,uCam.w)-vP);float side=dot
   if(uCut.x>0.){float x=clamp((fb(vO/uCut.y+uCut.z)-.22)/.56,0.,1.),k=uCut.x*1.04;if(x<k)discard;edge=exp(-pow((x-k)/.03,2.))*uCut.w;}
   vec4 c=uCol;if(uOp.y>.5){vec2 q=uUV.xy+vUV*uUV.zw;vec4 t=textureGrad(uTex,fract(q),dFdx(q),dFdy(q));c=vec4(t.a>.002?lin(t.rgb/t.a):vec3(0),t.a)*vec4(uCol.rgb,uCol.a);}
   float a=c.a*uOp.x;vec3 g=c.rgb;int k=int(uMat.x+.5);
-  if(k==1){vec2 s=gl_FragCoord.xy/uRes,d=vec2(-N.x,N.y)*uOp.w*(1.-nv*nv);vec3 b=vec3(texture(uBack,s+d).r,texture(uBack,s+d*1.06).g,texture(uBack,s+d*1.12).b);
+  if(k==1){vec2 s=gl_FragCoord.xy/vec2(textureSize(uBack,0)),d=vec2(-N.x,N.y)*uOp.w*(1.-nv*nv);vec3 b=vec3(texture(uBack,s+d).r,texture(uBack,s+d*1.06).g,texture(uBack,s+d*1.12).b);
     g=b*mix(vec3(1),uCol.rgb,.55)*(1.-f*.5)+env(R)*(.1+.9*f)*uMat.y+uRim.rgb*f*uRim.a;o=vec4(g*uMat.w*uOp.x,uOp.x);return;}
   if(k==2){float th=1.3+vO.y/max(length(vO),1.)*.7+fb(vO/uCut.y*1.7+vec3(0,uOp.z*.25,uOp.z*.1))*1.9;vec3 ir=.5+.5*cos(6.2831853*(th*vec3(1.,1.22,1.5)*(.55+.45*nv)+vec3(0,.05,.12)));
     g=ir*ir*(.1+1.1*pow(1.-nv,1.6))*uCol.rgb+env(R)*(.12+f)*uMat.y+edge*uHot.rgb;float w=(.04+.3*f)*uOp.x;o=vec4(g*uMat.w*uOp.x,w);return;}
@@ -294,7 +294,8 @@ const VIA = { fade: 0, wipe: 1, iris: 2, dissolve: 3, zoom: 4, leak: 5, glitch: 
 
 /* ---------------------------------------------------------------- the engine */
 function create(canvas, opt = {}) {
-  const W = canvas.width, H = canvas.height, FPS = opt.fps || 60;
+  // Scenes are always written in W x H. SS is how many real pixels go in one of those: a 4K render (a HyperFrames render at device ratio 2) draws every shot at twice the size, same picture.
+  const W = canvas.width, H = canvas.height, FPS = opt.fps || 60, SS = Math.max(1, Math.round(opt.scale || (navigator.webdriver ? devicePixelRatio : 1) || 1)), PW = W * SS, PH = H * SS; if (SS > 1) { canvas.width = PW; canvas.height = PH; }
   const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false, alpha: false });
   if (!gl) fail("WebGL2 is not available in this browser");
   gl.getExtension("EXT_color_buffer_float") || fail("float render targets are not available");
@@ -320,9 +321,9 @@ function create(canvas, opt = {}) {
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); return { tex, fb, w, h };
   }
-  const one = target(W, H, gl.RGBA16F), acc = target(W, H, F32 ? gl.RGBA32F : gl.RGBA16F), sA = target(W, H, gl.RGBA16F), sB = target(W, H, gl.RGBA16F), sC = target(W, H, gl.RGBA16F);
-  const depth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, one.fb); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
-  const grab = target(W, H, gl.RGBA16F); // copy of the picture so far, for glass
+  const one = target(PW, PH, gl.RGBA16F), acc = target(PW, PH, F32 ? gl.RGBA32F : gl.RGBA16F), sA = target(PW, PH, gl.RGBA16F), sB = target(PW, PH, gl.RGBA16F), sC = target(PW, PH, gl.RGBA16F), base = SS > 1 ? target(W, H, gl.RGBA16F) : null; // base: glow is measured at W x H, so it is the same size in every resolution
+  const depth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, PW, PH); gl.bindFramebuffer(gl.FRAMEBUFFER, one.fb); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+  const grab = target(PW, PH, gl.RGBA16F); // copy of the picture so far, for glass
   const NX = 180, NY = 90, gridVao = gl.createVertexArray(), gridN = NX * NY * 6; gl.bindVertexArray(gridVao); {
     const v = new Float32Array((NX + 1) * (NY + 1) * 2), e = new Uint16Array(gridN); let k = 0; for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) { v[k++] = x / NX; v[k++] = y / NY; } k = 0; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const a = y * (NX + 1) + x, b = a + NX + 1; e.set([a, b, a + 1, a + 1, b, b + 1], k); k += 6; }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, e, gl.STATIC_DRAW); gl.bindVertexArray(null);
@@ -330,7 +331,7 @@ function create(canvas, opt = {}) {
   const chain = []; for (let i = 1; i <= 6; i++) chain.push([target(Math.max(2, W >> i), Math.max(2, H >> i), gl.RGBA16F), target(Math.max(2, W >> i), Math.max(2, H >> i), gl.RGBA16F)]);
   const st = [target(W >> 2, H >> 2, gl.RGBA16F), target(W >> 2, H >> 2, gl.RGBA16F)];
   const bind = (unitNo, tex, loc) => { gl.activeTexture(gl.TEXTURE0 + unitNo); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unitNo); };
-  const into = (t, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.fb : null); gl.viewport(0, 0, w || (t ? t.w : W), h || (t ? t.h : H)); };
+  const into = (t, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.fb : null); gl.viewport(0, 0, w || (t ? t.w : PW), h || (t ? t.h : PH)); };
   const full = () => { gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
   const setCol = (l, c, a = 1) => gl.uniform4f(l, c[0], c[1], c[2], c[3] * a);
 
@@ -492,7 +493,7 @@ function create(canvas, opt = {}) {
       for (const [x, y] of w ? [[-w, -h], [w, -h], [w, h], [-w, h]] : [[0, 0]]) { const p = screen(a.C, xf(A.m, x, y, 0)), r = screen(b.C, xf(B.m, x, y, 0)); if (p && r && Math.abs(p[0]) < W && Math.abs(p[1]) < H) m = Math.max(m, Math.hypot(p[0] - r[0], p[1] - r[1])); }
     } return Math.min(m, 4000);
   }
-  function common(U, C, lens, jit, N) { gl.uniform4f(U.uCam, W / 2, H / 2, C.F, C.dist); gl.uniformMatrix4fv(U.uView, false, C.view); gl.uniform4f(U.uLens, lens[0] * C.lens, lens[1] * C.lens, C.focus, C.lens); gl.uniform3f(U.uJit, jit[0] * 2 / W, jit[1] * 2 / H, Math.sqrt(N)); }
+  function common(U, C, lens, jit, N) { gl.uniform4f(U.uCam, W / 2, H / 2, C.F, C.dist); gl.uniformMatrix4fv(U.uView, false, C.view); gl.uniform4f(U.uLens, lens[0] * C.lens, lens[1] * C.lens, C.focus, C.lens); gl.uniform3f(U.uJit, jit[0] * 2 / PW, jit[1] * 2 / PH, Math.sqrt(N)); }
   function backdrop(b = {}) {
     if (typeof b === "string") b = { top: b, bottom: b }; const top = color(b.top || "#0b0d12"), bot = color(b.bottom || b.top || "#0b0d12"), U = P.bg.u; gl.useProgram(P.bg.p); gl.disable(gl.BLEND);
     gl.uniform3f(U.uTop, ...top.slice(0, 3)); gl.uniform3f(U.uBot, ...bot.slice(0, 3)); gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uAng, (b.angle || 0) * D);
@@ -544,7 +545,7 @@ function create(canvas, opt = {}) {
   const MATTER = { matte: 0, glass: 1, soap: 2, sun: 3, satin: 4 };
   function drawMesh(e, U) {
     const n = e.n, a = solid(n.mesh), b = n.to ? solid(n.to) : a, w = n.wave || {}, kind = MATTER[n.matter || "matte"], L = n.light || [-.55, -.7, .6], c = n.cut || {}, u = n.uv || [0, 0, 1, 1], rp = n.repeat || [1, 1]; if (kind == null) fail(`unknown matter "${n.matter}"; use ${Object.keys(MATTER).join(", ")}`);
-    if (kind === 1) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, grab.tex); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H); }
+    if (kind === 1) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, grab.tex); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, PW, PH); }
     bind(0, n.tex ? n.tex.tex : blank, U.uTex); bind(1, kind === 1 ? grab.tex : blank, U.uBack); gl.uniform2f(U.uRes, W, H); gl.uniformMatrix4fv(U.uM, false, e.m); gl.uniform4f(U.uS0, ...a[1]); gl.uniform4f(U.uS1, ...b[1]);
     gl.uniform4f(U.uK, a[0], b[0], n.to ? n.morph || 0 : 0, { noise: 0, ripple: 1, folds: 2 }[w.type || "noise"]); gl.uniform4f(U.uWave, w.amp || 0, w.size || 400, w.phase || 0, 0); setCol(U.uCol, color(n.fill || (n.tex ? "#fff" : "#9aa4b8")));
     gl.uniform4f(U.uMat, kind, n.gloss == null ? (kind === 1 || kind === 2 || kind === 4 ? 1 : 0) : n.gloss, n.ambient == null ? .18 : n.ambient, e.emit); gl.uniform4f(U.uLight, L[0], L[1], L[2], n.lit == null ? 1 : n.lit); const r = color(n.rim || "#fff"), hot = color(n.hot || "#fff4d0"); gl.uniform4f(U.uRim, r[0], r[1], r[2], n.rim ? (n.rimAmount == null ? 1 : n.rimAmount) : 0); gl.uniform4f(U.uHot, ...hot);
@@ -570,7 +571,7 @@ function create(canvas, opt = {}) {
     p = { bloom: 0, threshold: 1, streak: 0, aberration: 0, vignette: 0, grain: .25, exposure: 1, zoomBlur: 0, bars: 0, contrast: 1, saturation: 1, distort: 0, fade: 0, fadeColor: "#000", tint: "#fff", ...p };
     gl.disable(gl.BLEND);
     if (p.bloom > 0 || p.streak > 0) {
-      into(chain[0][0]); gl.useProgram(P.bright.p); bind(0, src.tex, P.bright.u.uA); gl.uniform1f(P.bright.u.uK, p.threshold); full(); const U = P.blur.u; gl.useProgram(P.blur.p);
+      if (base) { into(base); gl.useProgram(P.add.p); bind(0, src.tex, P.add.u.uA); gl.uniform1f(P.add.u.uK, 1); full(); } into(chain[0][0]); gl.useProgram(P.bright.p); bind(0, (base || src).tex, P.bright.u.uA); gl.uniform1f(P.bright.u.uK, p.threshold); full(); const U = P.blur.u; gl.useProgram(P.blur.p);
       const pass = (a, b, dx, dy, k) => { into(b); bind(0, a.tex, U.uA); gl.uniform2f(U.uD, dx, dy); gl.uniform1f(U.uK, k); full(); };
       for (let i = 0; i < chain.length; i++) { const [a, b] = chain[i]; if (i) { into(a); gl.useProgram(P.add.p); bind(0, chain[i - 1][0].tex, P.add.u.uA); gl.uniform1f(P.add.u.uK, 1); full(); gl.useProgram(P.blur.p); } pass(a, b, 1 / a.w, 0, 1); pass(b, a, 0, 1 / a.h, 1); }
       into(st[0]); gl.useProgram(P.add.p); bind(0, chain[1][0].tex, P.add.u.uA); gl.uniform1f(P.add.u.uK, 1); full(); gl.useProgram(P.blur.p); for (const s of [2, 6, 18, 40]) { pass(st[0], st[1], s / st[0].w, 0, 1.03);[st[0], st[1]] = [st[1], st[0]]; }
@@ -614,7 +615,7 @@ function create(canvas, opt = {}) {
       paused: v => v === undefined ? !on : v ? api.pause() : api.play(), timeScale: v => v === undefined ? rate : (rate = v, api), getChildren: () => [], add: () => api, eventCallback: () => api, invalidate: () => api, startTime: () => 0, kill: () => { on = false; return api; } };
     set(0); return api;
   }
-  return { W, H, gl, cfg, stats, layer, image, reel, html, text, kinetic, typed, swarm, tiles, shots, over, frame, show, report, ready, locate, timeline };
+  return { W, H, scale: SS, gl, cfg, stats, layer, image, reel, html, text, kinetic, typed, swarm, tiles, shots, over, frame, show, report, ready, locate, timeline };
 }
 
 /* ---------------------------------------------------------------- arrangements for swarms */
