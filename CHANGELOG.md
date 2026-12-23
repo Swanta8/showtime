@@ -2,6 +2,11 @@
 
 All notable changes to Showtime by jimme.xyz are listed here. Versions follow [semver](https://semver.org/).
 
+## 2.2.0 — 2026-12-23
+
+- **True 4K:** render with `--resolution landscape-4k` (or `portrait-4k`, `square-4k`) and every shot is drawn at twice the size, with the same framing, glow, and blur. Films need no changes. Before, the picture was only enlarged.
+- How to deliver a sharp film on the web: a 1440p HEVC file with a 1080p H.264 fallback.
+
 ## 2.1.0 — 2026-12-22
 
 More to look at, and more ways to get from one picture to the next.

@@ -10,6 +10,8 @@ npx hyperframes render --quality looks --output ../showtime.mp4
 
 Fix every error `check` reports. The film is drawn on a canvas, so `check` cannot judge contrast or layout inside it: that is your job in the next step. A 25 second film renders in about a minute.
 
+**Sharp on a retina screen or a TV:** the final render can be true 4K. Add `--resolution landscape-4k` (`portrait-4k`, `square-4k`); every shot is drawn at twice the size, and the film needs no changes. It takes about four times as long, so work in 1080p and do this once, at the end. For a website, scale the 4K file down to two versions: 2560 wide in HEVC (`-c:v libx265 -crf 26 -tag:v hvc1`) for modern browsers, and 1920 wide in H.264 (`-crf 24`) as the fallback. The HEVC file is sharper and usually smaller.
+
 With `--classic`, offer `npx hyperframes preview` first and fix the contrast findings too.
 
 ## Review
