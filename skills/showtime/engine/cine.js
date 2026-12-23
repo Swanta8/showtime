@@ -216,6 +216,28 @@ void main(){vec3 N=normalize(vN),V=normalize(vec3(0,0,uCam.w)-vP);float side=dot
   if(k==4){float sh=pow(clamp(1.-abs(dot(N,normalize(L+vec3(0,1,.4)))),0.,1.),5.);g+=uCol.rgb*sh*.7*uMat.y+vec3(1)*pow(max(dot(R,L),0.),18.)*.35*uMat.y;}
   else g+=(vec3(pow(max(dot(R,L),0.),70.))*.9+env(R)*(.04+f)*.5)*uMat.y;
   g+=uRim.rgb*uRim.a*pow(1.-nv,2.2)*mix(1.,.15+.85*smoothstep(-.35,.5,dot(N,L)),uLight.w)+edge*uHot.rgb;o=vec4(g*uMat.w*a,a);}`,
+  blockV: HEAD + PROJ + `
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+layout(location=2) in vec3 a0; layout(location=3) in vec3 s0; layout(location=4) in vec4 c0;
+layout(location=5) in vec3 a1; layout(location=6) in vec3 s1; layout(location=7) in vec4 c1; layout(location=8) in vec2 aR; // delay, random
+uniform mat4 uM; uniform vec4 uP; uniform vec4 uArc; // uP: p, stagger, power, size
+out vec3 vN,vW; out vec2 vF,vH; out vec4 vC; out vec3 vI; // face px, face half size, colour, (height above the foot, random, distance)
+void main(){float x=clamp(uP.x*(1.+uP.y)-aR.x*uP.y,0.,1.),k=uP.z;float e=x<.5?.5*pow(2.*x,k):1.-.5*pow(2.-2.*x,k);
+  vec3 h=mix(s0,s1,e)*.5*uP.w,p=mix(a0,a1,e)+sin(3.14159265*e)*uArc.xyz*(.4+aR.y*1.2);vec3 l=aP*h,q=(uView*uM*vec4(p+l,1)).xyz;
+  if(abs(aN.x)>.5){vF=l.zy;vH=h.zy;}else if(abs(aN.y)>.5){vF=l.xz;vH=h.xz;}else{vF=l.xy;vH=h.xy;}
+  vN=aN;vW=mat3(uM)*aN;vC=mix(c0,c1,e);if(min(h.x,min(h.y,h.z))<.01)vC.a=0.;gl_Position=project(q);vI=vec3(h.y-l.y,aR.y,uCam.w-q.z);}`,
+  blockF: HEAD + LIN + `
+in vec3 vN,vW; in vec2 vF,vH; in vec4 vC; in vec3 vI; out vec4 o;
+uniform vec4 uLight,uAmt,uTop,uEdge,uPane,uGlass,uFog,uFar; // uLight: xyz ambient. uAmt: opacity emit foot edge-width. uPane: w h share seed. uFog: rgb amount, uFar: near far
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){if(vC.a<.004)discard;vec3 N=normalize(vW),g=vC.rgb;bool top=vN.y<-.5,side=abs(vN.y)<.5;
+  if(top)g=mix(g,uTop.rgb,uTop.a);
+  float lit=uLight.w+(1.-uLight.w)*max(dot(N,normalize(uLight.xyz)),0.);
+  if(side)lit*=mix(1.-uAmt.z,1.,smoothstep(0.,1.,clamp(vI.x/140.,0.,1.)));vec3 add=vec3(0);
+  if(side&&uPane.x>0.){vec2 n=max(floor(2.*vH/uPane.xy),1.),c=(vF+vH)/(2.*vH)*n,i=floor(c),f=abs(fract(c)-.5);float w=max(fwidth(c.x),fwidth(c.y)),b=smoothstep(.31+w*.5,.31-w*.5,f.x)*smoothstep(.33+w*.5,.33-w*.5,f.y);b=mix(b,.4,smoothstep(.5,1.6,w));
+    float on=step(1.-uPane.z,hs(i+floor(vI.y*917.)+vec2(vN.x*3.+vN.z,uPane.w)));g=mix(g,g*.45,b*(1.-on)*.8);add=uGlass.rgb*uGlass.a*b*on;}
+  if(uAmt.w>0.){vec2 d=vH-abs(vF);float m=min(d.x,d.y),w=max(fwidth(vF.x),fwidth(vF.y));add+=uEdge.rgb*uEdge.a*(1.-smoothstep(uAmt.w-w*.5,uAmt.w+w,m));}
+  vec3 r=(g*lit+add)*uAmt.y;r=mix(r,uFog.rgb,uFog.a*smoothstep(uFar.x,uFar.y,vI.z));float a=vC.a*uAmt.x;o=vec4(r*a,a);}`,
   inkF: HEAD + NOISE + INK + `
 in vec2 vL; in float vC; out vec4 o; uniform vec4 uBox,uInk; uniform vec3 uC[4]; uniform vec4 uAmt; // uInk: p seed relief -
 void main(){vec2 q=vL/min(uBox.x,uBox.y);vec4 k=splash(q,uInk.x,uInk.y);float w=max(length(vec2(dFdx(q.x),dFdy(q.y))),1e-5),a=clamp(.5+k.x/(w*(1.+vC)),0.,1.)*uAmt.x;if(a<=0.){o=vec4(0);return;}
@@ -311,7 +333,7 @@ function create(canvas, opt = {}) {
     const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(p, n); }
     return { p, u };
   }
-  const P = { quad: prog(S.quadV, S.quadF), swarm: prog(S.swarmV, S.swarmF), line: prog(S.lineV, S.lineF), mesh: prog(S.meshV, S.meshF), ink: prog(S.quadV, S.inkF), glow: prog(S.quadV, S.glowF) };
+  const P = { quad: prog(S.quadV, S.quadF), swarm: prog(S.swarmV, S.swarmF), line: prog(S.lineV, S.lineF), mesh: prog(S.meshV, S.meshF), block: prog(S.blockV, S.blockF), ink: prog(S.quadV, S.inkF), glow: prog(S.quadV, S.glowF) };
   for (const k of ["bg", "add", "mix", "bright", "blur", "post"]) P[k] = prog(S.fullV, S[k + "F"]);
   const unit = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, unit); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -457,6 +479,25 @@ function create(canvas, opt = {}) {
     } gl.bindVertexArray(null);
     return { count: n, pairs, tex: o.tex || null };
   }
+  const cube = gl.createBuffer(); { const v = []; for (const [n, u, w] of [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [1, 0, 0], [0, 0, 1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]]]) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [-1, 1], [1, -1], [1, 1]]) v.push(...[0, 1, 2].map(i => n[i] + u[i] * a + w[i] * b), ...n); gl.bindBuffer(gl.ARRAY_BUFFER, cube); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); }
+  /** Thousands of solid boxes that change place, size and colour: a city, a stack of containers, a skyline of bars.
+   *  stages: [{pos: Float32Array xyz (centre), size:[w,h,d]|fn(i), color:css|fn(i)}], delay: fn(i)=>0..1. A side of 0 hides a box. */
+  function blocks(o) {
+    const n = o.count, stages = o.stages.map((s, k) => {
+      if (!s.pos || s.pos.length < n * 3) fail(`blocks stage ${k} has ${s.pos ? s.pos.length / 3 : 0} positions, needs ${n}`);
+      const a = new Float32Array(n * 10); for (let i = 0; i < n; i++) { const z = typeof s.size === "function" ? s.size(i) : s.size || [40, 40, 40], c = color((typeof s.color === "function" ? s.color(i) : s.color) || "#9aa4b8"); a.set([s.pos[i * 3], s.pos[i * 3 + 1], s.pos[i * 3 + 2], z[0], z[1], z[2], c[0], c[1], c[2], c[3]], i * 10); }
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); return { b, a };
+    });
+    const ex = new Float32Array(n * 2); for (let i = 0; i < n; i++) { ex[i * 2] = o.delay ? clamp(o.delay(i)) : hash(i, 9); ex[i * 2 + 1] = hash(i, 12); } const xb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, xb); gl.bufferData(gl.ARRAY_BUFFER, ex, gl.STATIC_DRAW);
+    const pairs = []; for (let k = 0; k < Math.max(1, stages.length - 1); k++) {
+      const A = stages[k], B = stages[Math.min(k + 1, stages.length - 1)], v = gl.createVertexArray(); gl.bindVertexArray(v);
+      const at = (loc, size, stride, off, div) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(loc, div); };
+      gl.bindBuffer(gl.ARRAY_BUFFER, cube); at(0, 3, 6, 0, 0); at(1, 3, 6, 3, 0); gl.bindBuffer(gl.ARRAY_BUFFER, A.b); at(2, 3, 10, 0, 1); at(3, 3, 10, 3, 1); at(4, 4, 10, 6, 1); gl.bindBuffer(gl.ARRAY_BUFFER, B.b); at(5, 3, 10, 0, 1); at(6, 3, 10, 3, 1); at(7, 4, 10, 6, 1); gl.bindBuffer(gl.ARRAY_BUFFER, xb); at(8, 2, 2, 0, 1);
+      let far = 0; const see = []; for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 48))) { const g = q => [0, 1, 2, 4].map(j => q.a[i * 10 + j]), a = g(A), b = g(B); far = Math.max(far, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) + Math.abs(a[3] - b[3]) / 2); see.push([a, b]); }
+      pairs.push({ v, far, see });
+    } gl.bindVertexArray(null);
+    return { count: n, pairs };
+  }
   /** Cuts a panel into tiles for a swarm: returns count, pos, uv and size that start exactly on the panel. */
   function tiles(tex, cols, rows, w = tex.w, h = tex.h) {
     const n = cols * rows, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos.set([((i % cols) + .5) / cols * w - w / 2, (Math.floor(i / cols) + .5) / rows * h - h / 2, 0], i * 3);
@@ -488,6 +529,7 @@ function create(canvas, opt = {}) {
     let m = 0; const n = Math.min(a.list.length, b.list.length);
     for (let i = 0; i < n; i++) {
       const A = a.list[i], B = b.list[i]; if (A.n.swarm) { const p = A.n, r = B.n.p || 0, far = Math.max(...p.swarm.pairs.map(x => x.far)); const wide = far + 3.2 * ((p.swirl || 0) * 1.3 + Math.hypot(...(p.arc || [0])) * 1.6 + (p.spin || 0) * 12); m = Math.max(m, Math.abs(r - (p.p || 0)) * (1 + (p.stagger == null ? .6 : p.stagger)) * (p.power || 3) * wide * a.C.F / a.C.dist); }
+      if (A.n.blocks) { const p = A.n, q = B.n, k = clamp(Math.floor(p.stage || 0), 0, p.blocks.pairs.length - 1), P2 = p.blocks.pairs[k]; m = Math.max(m, Math.abs((q.p || 0) - (p.p || 0)) * (1 + (p.stagger == null ? .6 : p.stagger)) * (p.power || 3) * (P2.far + 2 * Math.hypot(...(p.arc || [0]))) * a.C.F / a.C.dist); for (const s of P2.see) { const c = s[(p.p || 0) < .5 ? 0 : 1], u = screen(a.C, xf(A.m, c[0], c[1], c[2])), v = screen(b.C, xf(B.m, c[0], c[1], c[2])); if (u && v && Math.abs(u[0]) < W && Math.abs(u[1]) < H) m = Math.max(m, Math.hypot(u[0] - v[0], u[1] - v[1])); } continue; }
       if (A.n.mesh) { const r = solid(A.n.mesh)[2] * .8, w = A.n.wave ? Math.abs(((B.n.wave || {}).phase || 0) - (A.n.wave.phase || 0)) * (A.n.wave.amp || 0) * 6 : 0; m = Math.max(m, w); for (const c of [[-r, -r, r], [r, -r, r], [r, r, r], [-r, r, r], [0, 0, -r]]) { const p = screen(a.C, xf(A.m, ...c)), q = screen(b.C, xf(B.m, ...c)); if (p && q && Math.abs(p[0]) < W && Math.abs(p[1]) < H) m = Math.max(m, Math.hypot(p[0] - q[0], p[1] - q[1])); } continue; }
       const w = (A.n.w || (A.n.tex && A.n.tex.w) || 0) / 2, h = (A.n.h || (A.n.tex && A.n.tex.h) || 0) / 2;
       for (const [x, y] of w ? [[-w, -h], [w, -h], [w, h], [-w, h]] : [[0, 0]]) { const p = screen(a.C, xf(A.m, x, y, 0)), r = screen(b.C, xf(B.m, x, y, 0)); if (p && r && Math.abs(p[0]) < W && Math.abs(p[1]) < H) m = Math.max(m, Math.hypot(p[0] - r[0], p[1] - r[1])); }
@@ -506,6 +548,7 @@ function create(canvas, opt = {}) {
     for (const e of E.list) {
       const n = e.n; e.blend === "add" ? gl.blendFunc(gl.ONE, gl.ONE) : gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       if (n.mesh) { drawMesh(e, use("mesh")); continue; }
+      if (n.blocks) { drawBlocks(e, use("block")); continue; }
       if (n.behind) { gl.enable(gl.DEPTH_TEST); gl.depthMask(false); } else gl.disable(gl.DEPTH_TEST); // hidden where it passes behind the last mesh
       if (n.ink || n.glow) {
         const U = use(n.ink ? "ink" : "glow"), g = n.ink || n.glow, w = n.w || fail("ink and glow need w"), h = n.h || w; gl.bindVertexArray(vao); gl.uniformMatrix4fv(U.uM, false, e.m); gl.uniform4f(U.uBox, w / 2, h / 2, 0, 0); gl.uniform4f(U.uAmt, e.o, e.emit, 0, 0);
@@ -553,6 +596,13 @@ function create(canvas, opt = {}) {
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); if (!n.join) gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(gridVao); const go = () => gl.drawElements(gl.TRIANGLES, gridN, gl.UNSIGNED_SHORT, 0), closed = a[0] > 0 && b[0] > 0; gl.frontFace(gl.CW);
     if (closed && (kind === 1 || kind === 2)) { gl.enable(gl.CULL_FACE); if (kind === 2) { gl.cullFace(gl.FRONT); go(); gl.clear(gl.DEPTH_BUFFER_BIT); } gl.cullFace(gl.BACK); go(); gl.disable(gl.CULL_FACE); } else go(); // see-through solids: far side first
     gl.disable(gl.DEPTH_TEST);
+  }
+  function drawBlocks(e, U) {
+    const n = e.n, k = clamp(Math.floor(n.stage || 0), 0, n.blocks.pairs.length - 1), L = n.light || [-.55, -.8, .5], arc = n.arc || [0, 0, 0], pn = n.panes, fg = n.fog, four = (l, c, a) => { const x = color(c); gl.uniform4f(l, x[0], x[1], x[2], a); };
+    gl.uniformMatrix4fv(U.uM, false, e.m); gl.uniform4f(U.uP, clamp(n.p || 0), n.stagger == null ? .6 : n.stagger, n.power || 3, n.size || 1); gl.uniform4f(U.uArc, arc[0], arc[1], arc[2], 0); gl.uniform4f(U.uLight, L[0], L[1], L[2], n.ambient == null ? .25 : n.ambient);
+    gl.uniform4f(U.uAmt, e.o, e.emit, n.foot || 0, n.edge ? n.edgeWidth || 1.5 : 0); four(U.uTop, n.top || "#fff", n.top ? (n.topAmount == null ? 1 : n.topAmount) : 0); four(U.uEdge, n.edge || "#fff", n.edgeAmount == null ? 1 : n.edgeAmount);
+    gl.uniform4f(U.uPane, pn ? pn.w || 14 : 0, pn ? pn.h || 18 : 0, pn ? (pn.share == null ? .4 : pn.share) : 0, pn ? pn.seed || 1 : 0); four(U.uGlass, pn && pn.color || "#ffd9a0", pn ? (pn.amount == null ? 1 : pn.amount) : 0); four(U.uFog, fg && fg.color || "#000", fg ? (fg.amount == null ? 1 : fg.amount) : 0); gl.uniform4f(U.uFar, fg ? fg.near : 0, fg ? fg.far : 1, 0, 0);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); if (!n.join) gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(n.blocks.pairs[k].v); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, n.blocks.count); gl.disable(gl.DEPTH_TEST);
   }
   const G = Math.PI * (3 - Math.sqrt(5));
   function expose(shot, t, out) {
@@ -615,7 +665,7 @@ function create(canvas, opt = {}) {
       paused: v => v === undefined ? !on : v ? api.pause() : api.play(), timeScale: v => v === undefined ? rate : (rate = v, api), getChildren: () => [], add: () => api, eventCallback: () => api, invalidate: () => api, startTime: () => 0, kill: () => { on = false; return api; } };
     set(0); return api;
   }
-  return { W, H, scale: SS, gl, cfg, stats, layer, image, reel, html, text, kinetic, typed, swarm, tiles, shots, over, frame, show, report, ready, locate, timeline };
+  return { W, H, scale: SS, gl, cfg, stats, layer, image, reel, html, text, kinetic, typed, swarm, blocks, tiles, shots, over, frame, show, report, ready, locate, timeline };
 }
 
 /* ---------------------------------------------------------------- arrangements for swarms */

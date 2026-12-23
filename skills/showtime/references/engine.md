@@ -55,7 +55,7 @@ Drawn in list order: later is on top. Only solid shapes have a depth buffer, see
 
 | Field | Meaning |
 |---|---|
-| `tex`, `fill`, `line`, `swarm`, `mesh`, `ink`, `glow`, `kids` | what it is: texture, colour, line, swarm, solid shape, paint, light, or a group |
+| `tex`, `fill`, `line`, `swarm`, `blocks`, `mesh`, `ink`, `glow`, `kids` | what it is: texture, colour, line, swarm, boxes, solid shape, paint, light, or a group |
 | `x y z rx ry rz scale sx sy` | placement; groups pass it on |
 | `w h radius uv: [x, y, w, h]` | size, rounded corners, crop in 0..1 |
 | `opacity emit` | `emit` above 1 glows with bloom |
@@ -145,6 +145,18 @@ const bits = cine.swarm({ count: cut.count, tex: page, uv: cut.uv, delay: i => 0
 `stage` k moves from stage k to k + 1 while `p` goes 0 to 1. Give `p` with `seg(t, a, b, "linear")`: the easing is inside. Movement starts slowly, so begin 0.1 to 0.2 s before the beat to make the burst land on it. End on a real panel: colour each piece from the pixels of that panel (`layer.canvas.getContext("2d").getImageData`), then crossfade to the panel.
 
 `Cine.arrange`: `grid(n, cols, dx, dy)`, `sphere(n, r)`, `cloud(n, w, h, d, seed)`, `ring(n, r)`, `spiral(n, r, turns, depth)`, `shape(n, w, h, draw(ctx, w, h))` for text and logos.
+
+## Blocks: thousands of solid boxes
+
+```js
+const city = cine.blocks({ count: n, delay: i => 0..1, stages: [
+  { pos: flat, size: i => [60, 4, 60], color: "#c9b8a8" },        // pos is the centre of each box, size is [w, h, d]
+  { pos: tall, size: i => [60, h[i], 60], color: i => hit[i] ? "#ff7a45" : "#3a4256" } ] });
+{ blocks: city, stage: 0, p, stagger: .6, power: 3, arc: [0, -200, 0], light: [-.55, -.8, .5], ambient: .25,
+  edge: "#fff", edgeAmount: .3, edgeWidth: 1.5, panes: { w: 14, h: 18, share: .4, color: "#ffd9a0", amount }, fog: { color, near, far } }
+```
+
+`stage` and `p` work as in a swarm. A side of 0 hides a box. To let a box grow out of the ground, move its centre up by half its height: y points down, so `y = floor - h / 2`. `panes` lights a share of the windows on the sides, `foot` darkens the bottom, `top` colours the top face, and `fog` fades the far boxes into the background. `join: true` cuts through the solid shape before it. Look from above: `pitch` 15 to 35.
 
 ## Time
 

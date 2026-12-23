@@ -2,6 +2,10 @@
 
 All notable changes to Showtime by jimme.xyz are listed here. Versions follow [semver](https://semver.org/).
 
+## 2.3.0 — 2026-12-23
+
+- **Blocks:** `cine.blocks` draws thousands of solid boxes that change place, size, and colour. A city, a stack of containers, a skyline of bars, or something that breaks into cubes, with lit windows, edges, and fog.
+
 ## 2.2.0 — 2026-12-23
 
 - **True 4K:** render with `--resolution landscape-4k` (or `portrait-4k`, `square-4k`) and every shot is drawn at twice the size, with the same framing, glow, and blur. Films need no changes. Before, the picture was only enlarged.
